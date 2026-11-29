@@ -125,8 +125,9 @@ CRT Retro Cam cannot sync them away.
 ## Privacy
 
 CRT Retro Cam has no account, no analytics, no advertising and no tracking. Your photos stay on your
-device until you export them, and its only network connection is for in-app purchases through
-Apple's App Store. Full details: [Privacy policy](PRIVACY.md).
+device until you export them. It goes online for in-app purchases and to download the news on its
+Start tab from this website, which sends nothing about you. Full details:
+[Privacy policy](PRIVACY.md).
 
 ## Requirements
 

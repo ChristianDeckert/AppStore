@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "android-preview",
+      "date": "2026-11-28",
+      "headline": {
+        "en": "CRT Retro Cam for Android: the first preview",
+        "de": "CRT Retro Cam für Android: die erste Vorschau",
+        "ja": "Android版CRT Retro Cam：最初のプレビュー",
+        "es": "CRT Retro Cam para Android: la primera versión preliminar",
+        "it": "CRT Retro Cam per Android: la prima anteprima",
+        "zh": "Android 版 CRT Retro Cam：首个预览版"
+      },
+      "subheadline": {
+        "en": "Beta testers can now download the first preview version as an APK from the website.",
+        "de": "Betatester können die erste Vorschauversion jetzt als APK von der Website laden.",
+        "ja": "ベータテスターの方は、最初のプレビュー版をウェブサイトからAPKでダウンロードできます。",
+        "es": "Los probadores beta ya pueden descargar la primera versión preliminar como APK desde la web.",
+        "it": "I beta tester possono ora scaricare la prima versione di anteprima come APK dal sito.",
+        "zh": "Beta 测试者现在可以从网站下载首个预览版的 APK。"
+      },
+      "image": "img/news-android-preview.webp",
+      "url": "https://christiandeckert.github.io/AppStore/CRTCam/#beta"
+    },
+    {
+      "id": "browser-simulator",
+      "date": "2026-11-29",
+      "headline": {
+        "en": "No CRT at hand? Try the test screen",
+        "de": "Kein Röhrenfernseher da? Nimm das Testbild",
+        "ja": "ブラウン管がなくても、テスト画面で試せます",
+        "es": "¿No tienes un CRT? Usa la pantalla de prueba",
+        "it": "Niente CRT? Usa lo schermo di prova",
+        "zh": "手边没有 CRT？试试测试画面"
+      },
+      "subheadline": {
+        "en": "Open it in a browser on a fast computer monitor; it stands in for a CRT so you can try detection and sync.",
+        "de": "Öffne es im Browser auf einem schnellen Computermonitor: Er springt für den Röhrenfernseher ein, damit du Erkennung und Synchronisation ausprobieren kannst.",
+        "ja": "高速なパソコンのモニターのブラウザで開くと、ブラウン管の代わりになり、検出と同期を試せます。",
+        "es": "Ábrela en el navegador de un monitor rápido: hace de CRT para que pruebes la detección y la sincronización.",
+        "it": "Aprilo nel browser di un monitor veloce: fa da CRT, così puoi provare il rilevamento e la sincronizzazione.",
+        "zh": "在高刷新率电脑显示器的浏览器中打开，它能代替 CRT，让你试用检测和同步。"
+      },
+      "image": "simulator/og.png",
+      "url": "https://christiandeckert.github.io/AppStore/CRTCam/simulator/"
+    }
+  ]
+}
