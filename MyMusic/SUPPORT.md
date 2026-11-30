@@ -66,19 +66,28 @@ away. Delete it whenever you like.
   the full player; swipe down on the full player to close it.
 - **Scrub ring:** drag the handle around the round cover, like a clock hand, to move through the
   song. It works while paused too.
+- **Bookmarks:** mark the moments you love in any song or set and give them a name. Tap the
+  bookmark button next to Up Next in the full player and choose **Add bookmark at …**, or choose
+  **⋯ › Add bookmark…**. Bookmarks appear as dots on the scrub ring; while you drag the ring it
+  snaps onto a bookmark and shows its name. In the bookmarks list, tap one to play from there,
+  swipe to delete it, or long-press to rename it.
+- **Long files** (20 minutes or more, such as festival sets, DJ mixes or audiobooks) get **15 s
+  back** and **15 s forward** buttons in the full player and on the lock screen, and continue where
+  you left them when you come back to them later.
 - **Shuffle and repeat** (all or one song) are in the full player and in Up Next.
 - **Up Next** shows what plays after the current song. Drag to reorder, swipe to remove. Add songs
   with **Play next** or **Play later** from a song's menu.
 - **Sleep timer:** **⋯** in the full player › **Sleep timer**: 15, 30, 45 or 60 minutes, or the end
-  of the current song.
+  of the current song. A timed sleep timer fades the music out over its last 10 seconds.
 - **Visualizers:** choose **Bars ring**, **Spectrum**, **Wave** or off with the visualizer button in
   the full player. They react to the music and take their colours from the cover. With Reduce
   Motion turned on, they move more calmly.
 - **AirPlay:** use the route button in the full player.
 - **Lock screen and Control Center** show the cover and position, and you can scrub, pause and skip
-  from there.
+  from there, and mark the song as a favourite with the heart.
 - My Music remembers the song and position when you close it and picks up there next time. Songs in
-  the same audio format play back to back without a gap.
+  the same audio format play back to back without a gap. If a song can't be read, for example
+  because its file was deleted outside the app, My Music says so and moves on to the next one.
 
 ## Video files
 
@@ -162,7 +171,7 @@ Open **⋯ › Settings** on the Library screen.
   CAF and FLAC.
 - **Video, played as audio:** MP4, M4V and MOV.
 
-Files in other formats, such as OGG, WMA or the YouTube and Vimeo bookmarks (`.ytbm`, `.vbm`) from
+Files in other formats, such as OGG, WMA or the YouTube and Vimeo links (`.ytbm`, `.vbm`) from
 My Music 1.x, stay in the folder but don't appear in the app.
 
 ## Troubleshooting
@@ -191,7 +200,7 @@ My Music 1.x, stay in the folder but don't appear in the app.
 - **I'm coming from My Music 1.x.** Your music files and folders are all still there. If you bought
   Premium, it comes back through your Apple Account; otherwise tap **Restore purchases** in
   **⋯ › Settings › Premium**. Videos now play as audio, without a picture. YouTube and Vimeo
-  bookmarks (`.ytbm`, `.vbm`) are not supported and don't appear in the app; their files stay in the
+  links (`.ytbm`, `.vbm`) are not supported and don't appear in the app; their files stay in the
   My Music folder in the Files app.
 
 ## Privacy

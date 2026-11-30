@@ -1,6 +1,6 @@
 # Privacy Policy — My Music
 
-**Last updated: 23 November 2026**
+**Last updated: 30 November 2026**
 
 ## The short version
 
@@ -25,8 +25,9 @@ Besides your music, My Music keeps a few files of its own, in its private storag
 
 - **A library index:** the tags, durations and cover references read from your files, so the
   library opens quickly. It can be rebuilt from your files at any time.
-- **Your user data** (`userdata.json`): favourites, play counts and recently played songs, and your
-  playlists, plus a backup copy of the previous version of this file.
+- **Your user data** (`userdata.json`): favourites, play counts and recently played songs, your
+  playlists, your bookmarks (the names you give them and their positions in the song), and where
+  you left off in long files, plus a backup copy of the previous version of this file.
 - **Covers:** downscaled copies of your songs' covers, used for display.
 - **Preferences:** sort order and list or grid choice per folder, your last move destination, recent
   searches and the chosen visualizer.
