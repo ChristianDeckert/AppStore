@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#1A1713" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CRT Retro Cam">
-<meta property="og:description" content="Point, sync, shoot: flicker-free photos of CRT TVs and monitors. Join the iPhone beta on TestFlight.">
+<meta property="og:description" content="Point, sync, shoot: flicker-free photos of CRT TVs and monitors. Now on the App Store for iPhone.">
 <meta property="og:url" content="https://christiandeckert.github.io/AppStore/CRTCam/">
 <meta property="og:image" content="https://christiandeckert.github.io/AppStore/CRTCam/img/icon.png">
 <meta name="twitter:card" content="summary">
@@ -128,15 +128,16 @@ h1 { font: italic 500 clamp(46px, 7vw, 68px)/1 var(--font-display); letter-spaci
 .subtitle { font-size: clamp(19px, 2.3vw, 22px); font-weight: 600; line-height: 1.3; }
 .promo { color: var(--label); max-width: 46ch; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 4px; }
-.stores { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 4px; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 4px; }
+.store { border-radius: 12px; line-height: 0; }
+.store img { height: 50px; width: auto; }
 .soon {
   display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 14px;
   background: linear-gradient(180deg, var(--key-dark-top), var(--key-dark)); color: var(--on-dark);
   font: 600 13px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
   box-shadow: 0 4px 0 var(--key-dark-edge), 0 12px 18px -8px var(--shade);
 }
-.soon .led { width: 9px; height: 9px; border-radius: 50%; background: var(--s2); box-shadow: 0 0 8px var(--s2); }
-.soon.play .led { background: var(--s4); box-shadow: 0 0 8px var(--s4); }
+.soon .led { width: 9px; height: 9px; border-radius: 50%; background: var(--s4); box-shadow: 0 0 8px var(--s4); }
 .dl {
   display: inline-flex; align-items: center; gap: 12px; padding: 11px 18px 11px 14px; border-radius: 14px; text-decoration: none;
   font: 600 15px/1.15 var(--font-sans); -webkit-tap-highlight-color: transparent;
@@ -145,7 +146,6 @@ h1 { font: italic 500 clamp(46px, 7vw, 68px)/1 var(--font-display); letter-spaci
 .dl svg { width: 26px; height: 26px; flex: none; }
 .dl span { display: grid; }
 .dl small { font: 600 11px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
-.dl.dark { background: linear-gradient(180deg, var(--key-dark-top), var(--key-dark)); color: var(--on-dark); box-shadow: 0 4px 0 var(--key-dark-edge), 0 12px 18px -8px var(--shade); }
 .dl.light { background: linear-gradient(180deg, var(--key-top), var(--card)); color: var(--ink); box-shadow: 0 4px 0 var(--key-edge), 0 12px 18px -8px var(--shade); }
 .dl[href]:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--key-edge); transition-duration: 70ms; }
 /* The APK key turns into a download once it gets an href; until then it is plain text. */
@@ -224,9 +224,9 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
 .plan.premium h3::before { content: "★"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--s2); color: var(--tube); font: 700 13px/1 var(--font-sans); font-style: normal; }
 .plan ul { padding-left: 1.1em; display: grid; gap: 6px; color: var(--label); font-size: 15px; }
 
-/* Beta and preview */
+/* Android preview */
 .early { display: grid; gap: 28px; }
-.early .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.early .cards { grid-template-columns: minmax(0, 640px); }
 .early .card { gap: 14px; padding: 24px; }
 .early ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--label); font-size: 15px; }
 .early .note { font-size: 14px; color: var(--label); }
@@ -279,14 +279,13 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
       <p class="subtitle" data-i18n="hero.subtitle">Flicker-free CRT TV photos.</p>
       <p class="promo" data-i18n="hero.promo">Point, sync, shoot: CRT Retro Cam times the shutter to your screen's refresh rate, so retro games and old monitors look as clean in photos as they do in person. New: a free <a href="#editor">photo editor</a>.</p>
       <div class="stores">
-        <span class="soon"><span class="led" aria-hidden="true"></span><span data-i18n="store.app">Coming soon to the App Store</span></span>
-        <span class="soon play"><span class="led" aria-hidden="true"></span><span data-i18n="store.play">Coming soon to Google Play</span></span>
+        <a class="store" href="https://apps.apple.com/app/id6840106987"><img src="../badges/app-store.svg" width="150" height="50" data-i18n-alt="badge.alt" alt="Download on the App Store"></a>
+        <span class="soon"><span class="led" aria-hidden="true"></span><span data-i18n="store.play">Coming soon to Google Play</span></span>
       </div>
       <div class="cta">
-        <a class="dl dark" href="https://testflight.apple.com/join/Wc9429HK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.2A1.9 1.9 0 0 0 6.4 21h11.2a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg><span data-i18n="key.beta">Join the iPhone beta<small>on TestFlight</small></span></a>
         <a class="dl light apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg><span data-i18n="key.apk">Android preview<small class="when-soon">APK coming soon</small><small class="when-ready">Download APK</small></span></a>
       </div>
-      <p class="meta" data-i18n="hero.meta">Try it now: the iPhone beta on TestFlight, or the Android preview as an APK.<br>Free to shoot and edit; Premium is a one-time purchase. iOS 15 or Android 10 or later.</p>
+      <p class="meta" data-i18n="hero.meta">Get it for iPhone on the App Store, or try the Android preview as an APK.<br>Free to shoot and edit; Premium is a one-time purchase. iOS 15 or Android 10 or later.</p>
     </div>
 
     <figure class="compare-card">
@@ -404,24 +403,14 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
     </div>
   </section>
 
+  <!-- The app's news feed (news.json) links to this section as #beta. -->
   <section class="early" id="beta" aria-labelledby="early-h">
     <div class="section-head">
       <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="early.brand">Try it early</span></span>
-      <h2 id="early-h" data-i18n="early.h2">Beta on iPhone, preview on Android</h2>
-      <p data-i18n="early.p">CRT Retro Cam is not in the stores yet. You can try it now and tell us what your screens make of it.</p>
+      <h2 id="early-h" data-i18n="early.h2">Preview on Android</h2>
+      <p data-i18n="early.p">CRT Retro Cam is on the App Store for iPhone. It is not in Google Play yet, but you can try the Android preview now and tell us what your screens make of it.</p>
     </div>
     <div class="cards">
-      <article class="card">
-        <span class="k">iPhone · TestFlight</span>
-        <h3 data-i18n="beta.h3">Join the beta</h3>
-        <ol>
-          <li data-i18n="beta.li1">Install Apple's TestFlight app from the App Store.</li>
-          <li data-i18n="beta.li2">Open the invitation on your iPhone and tap Accept, then Install.</li>
-          <li data-i18n="beta.li3">Beta updates arrive through TestFlight by themselves.</li>
-        </ol>
-        <a class="dl dark" href="https://testflight.apple.com/join/Wc9429HK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.2A1.9 1.9 0 0 0 6.4 21h11.2a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg><span data-i18n="key.beta">Join the iPhone beta<small>on TestFlight</small></span></a>
-        <p class="note" data-i18n="beta.note">Requires an iPhone with iOS 15 or later; the Bokeh beta needs iOS 17 or later.</p>
-      </article>
       <article class="card">
         <span class="k">Android · APK</span>
         <h3 data-i18n="apk.h3">Install the preview</h3>
@@ -453,7 +442,6 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
     <a href="SUPPORT" hreflang="en" data-i18n="foot.support">Support</a>
     <a href="PRIVACY" hreflang="en" data-i18n="foot.privacy">Privacy policy</a>
     <a href="simulator/" hreflang="en" data-i18n="foot.test">CRT test screen</a>
-    <a href="https://testflight.apple.com/join/Wc9429HK" data-i18n="foot.beta">TestFlight beta</a>
     <a href="../" data-i18n="nav.all">All apps</a>
     <span class="legal">© 2026 Christian Deckert · <a href="mailto:deckert.christian@icloud.com">deckert.christian@icloud.com</a></span>
   </footer>
@@ -468,11 +456,10 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "hero.platforms": "iPhone · Android-Vorschau",
   "hero.subtitle": "Röhrenfernseher ohne Flimmern.",
   "hero.promo": "Zielen, synchronisieren, auslösen: CRT Retro Cam stimmt den Verschluss auf die Bildwiederholrate deines Bildschirms ab. So wirken Retro-Spiele und alte Monitore im Foto so sauber wie live. Neu: ein <a href='#editor'>Foto-Editor</a>, gratis.",
-  "store.app": "Demnächst im App Store",
+  "badge.alt": "Laden im App Store",
   "store.play": "Demnächst bei Google Play",
-  "key.beta": "Zur iPhone-Beta<small>über TestFlight</small>",
   "key.apk": "Android-Vorschau<small class='when-soon'>APK folgt bald</small><small class='when-ready'>APK laden</small>",
-  "hero.meta": "Jetzt ausprobieren: die iPhone-Beta über TestFlight oder die Android-Vorschau als APK.<br>Fotografieren und Bearbeiten sind gratis, Premium ein einmaliger Kauf. iOS 15 oder Android 10 oder neuer.",
+  "hero.meta": "Fürs iPhone gibt es die App im App Store, für Android eine Vorschau als APK.<br>Fotografieren und Bearbeiten sind gratis, Premium ein einmaliger Kauf. iOS 15 oder Android 10 oder neuer.",
   "cmp.afterAlt": "Derselbe Röhrenfernseher, fotografiert mit CRT Retro Cam: Das ganze Bild leuchtet, keine Streifen.",
   "cmp.beforeAlt": "Der Röhrenfernseher durch eine normale Handykamera: Ein dunkler Balken verdeckt fast das ganze Bild.",
   "cmp.phone": "HANDYKAMERA",
@@ -542,13 +529,8 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "plan.prem3": "Fotos ohne Wasserzeichen-Muster",
   "photos.meta": "Premium ist ein einmaliger In-App-Kauf, kein Abo, und gilt für jedes Foto, auch für die, die du vorher gemacht hast.",
   "early.brand": "Früh ausprobieren",
-  "early.h2": "Beta auf dem iPhone, Vorschau auf Android",
-  "early.p": "CRT Retro Cam ist noch nicht in den Stores. Du kannst die App schon jetzt ausprobieren und uns erzählen, wie sie sich an deinen Bildschirmen schlägt.",
-  "beta.h3": "Bei der Beta mitmachen",
-  "beta.li1": "Installiere Apples TestFlight-App aus dem App Store.",
-  "beta.li2": "Öffne die Einladung auf deinem iPhone, nimm sie an und installiere die App.",
-  "beta.li3": "Beta-Updates kommen von selbst über TestFlight.",
-  "beta.note": "Erfordert ein iPhone mit iOS 15 oder neuer; die Bokeh-Beta braucht iOS 17 oder neuer.",
+  "early.h2": "Vorschau auf Android",
+  "early.p": "Fürs iPhone ist CRT Retro Cam im App Store. Bei Google Play ist die App noch nicht, aber die Android-Vorschau kannst du schon jetzt ausprobieren und uns erzählen, wie sie sich an deinen Bildschirmen schlägt.",
   "apk.h3": "Vorschau installieren",
   "apk.li1": "Lade die APK auf deinem Android-Telefon herunter.",
   "apk.li2": "Öffne sie und erlaube deinem Browser, Apps zu installieren, wenn Android fragt.",
@@ -563,8 +545,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "privacy.p": "Deine Fotos bleiben auf deinem Gerät, bis du sie exportierst, und jede Bearbeitung, auch die Hintergrund-Unschärfe, entsteht dort. Die App geht nur für In-App-Käufe, von dir geöffnete Links und ihre Neuigkeiten online: eine Datei von dieser Website, die sie lädt, ohne etwas über dich zu senden. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
   "foot.support": "Support (EN)",
   "foot.privacy": "Datenschutzerklärung (EN)",
-  "foot.test": "CRT-Testbild (EN)",
-  "foot.beta": "TestFlight-Beta"
+  "foot.test": "CRT-Testbild (EN)"
 }
 </script>
 <script src="../i18n.js"></script>
