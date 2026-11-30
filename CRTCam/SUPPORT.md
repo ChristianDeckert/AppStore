@@ -57,9 +57,29 @@ Japanese ones at 59.94 Hz, and computer monitors at 60 to 85 Hz or more.
 ## Your photos
 
 Your photos stay in CRT Retro Cam until you export them: they are not added to your photo library on their
-own. Tap the print on the camera screen to see them all. Tap a photo to view it full screen, where
-you can mark it as a favourite (the heart), see the rate and shutter it was taken with (the details
-button), export it or delete it.
+own. Open the **Roll** tab, or tap the print on the camera screen, to see them all. Tap a photo to
+view it full screen, where you can mark it as a favourite (the heart), see the rate and shutter it
+was taken with (the details button), edit it (the sliders), export it or delete it.
+
+## Editing a photo
+
+Open a photo and tap the sliders next to the heart. Editing is free, and the original photo is never
+changed: the edited version is kept next to it.
+
+- **Filters**: nine filters plus Original (Vivid, Warm, Cool, Vintage, Fade, Mono, Noir, Amber and
+  Phosphor), each with an **Amount**.
+- **Adjust**: brightness, contrast, saturation, warmth, tint, fade and vignette. Double-tap a scale
+  to reset it.
+- **Bokeh** (beta, iPhones with iOS 17 or later): **Blur background** blurs the room around the TV
+  at the **Strength** you pick; **Blur again** applies a new strength, **Remove** takes the blur
+  away. The blur finds the TV by itself and can miss an edge; when it finds no outline of the TV,
+  it follows depth only. The first blur takes a few seconds. It runs on your iPhone, and nothing is
+  uploaded.
+- **Hold the photo** to compare it with the original.
+- **Show edits** switches the edits off without losing them. **Revert to original** removes them
+  when you tap **Done**. **Cancel** leaves the photo as it was.
+
+Deleting a photo deletes its edited versions too.
 
 ## Exporting
 
@@ -72,15 +92,18 @@ tap **Share**.
 
 Without Premium, both open the Premium page instead.
 
+An edited photo is exported as it shows: edited, or the original while **Show edits** is off.
+
 ## Free and Premium
 
-- Everything for taking photos is free: sync, Detect, fine-tuning, all lenses and your full-size
-  photos in the app. Without Premium, your photos stay in the app.
+- Everything for taking and editing photos is free: sync, Detect, fine-tuning, all lenses, the
+  photo editor and your full-size photos in the app. Without Premium, your photos stay in the app.
 - **Premium** is a one-time in-app purchase. There is no subscription. It adds:
   - **AirDrop & share**: sending the original photos via AirDrop, Messages, Mail and other apps;
   - **Save to Photos** at full resolution;
   - viewing your photos without the watermark pattern.
-- Without Premium, the full-screen photo view shows a faint pattern of retro icons over the photo.
+- Without Premium, the full-screen photo view and the editor show a faint pattern of retro icons
+  over the photo.
   It is only drawn on screen; the photo itself is unchanged, and buying Premium removes the pattern
   for every photo, including the ones you took before.
 - Tap the **gold seal** on the camera screen to see Premium and its price. **Restore purchases** is on
@@ -119,21 +142,24 @@ CRT Retro Cam cannot sync them away.
 - **I bought Premium, but CRT Retro Cam still shows the gold seal.** Make sure you are signed in to the App
   Store with the Apple Account you bought it with, then tap **Restore purchases** on the Premium
   page or in Settings.
+- **The editor has no Bokeh tab.** The background blur needs an iPhone with iOS 17 or later.
+- **The blur says there is not enough free memory.** Close other apps and try again.
 - **On Android, CRT Retro Cam says it cannot sync.** Some Android phones don't allow apps to set the
   shutter time; CRT Retro Cam cannot sync on them.
 
 ## Privacy
 
 CRT Retro Cam has no account, no analytics, no advertising and no tracking. Your photos stay on your
-device until you export them. It goes online for in-app purchases and to download the news on its
+device until you export them, and editing, the background blur included, happens on the device too. It goes online for in-app purchases and to download the news on its
 Start tab from this website, which sends nothing about you. Full details:
 [Privacy policy](PRIVACY.md).
 
 ## Requirements
 
 CRT Retro Cam requires an iPhone with iOS 15 or later; the volume buttons and the Camera Control
-take photos from iOS 17.2. On Android it requires Android 10 or later and a camera that allows a
-manual shutter time. It is available in English.
+take photos from iOS 17.2, and the Bokeh beta needs iOS 17 or later. On Android it requires
+Android 10 or later and a camera that allows a manual shutter time. It is available in English,
+German, Japanese, Spanish, Italian and Simplified Chinese.
 
 ## Contact
 

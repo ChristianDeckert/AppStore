@@ -216,6 +216,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
 @media (min-width: 900px) { .photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
 .photos .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 560px; justify-self: center; }
 .photos .shots img { border-radius: 24px; box-shadow: 0 2px 0 var(--key-edge), 0 22px 36px -18px var(--shade); }
+.photos .shots.one { grid-template-columns: minmax(0, 1fr); max-width: 272px; }
 .photos .text { display: grid; gap: 16px; }
 .plans { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .plan { background: var(--card); border-radius: 20px; padding: 18px; display: grid; gap: 8px; align-content: start; box-shadow: 0 2px 0 var(--key-edge); }
@@ -276,7 +277,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
       <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="hero.platforms">iPhone · Android preview</span></span>
       <h1>CRT Retro Cam</h1>
       <p class="subtitle" data-i18n="hero.subtitle">Flicker-free CRT TV photos.</p>
-      <p class="promo" data-i18n="hero.promo">Point, sync, shoot: CRT Retro Cam times the shutter to your screen's refresh rate, so retro games and old monitors look as clean in photos as they do in person.</p>
+      <p class="promo" data-i18n="hero.promo">Point, sync, shoot: CRT Retro Cam times the shutter to your screen's refresh rate, so retro games and old monitors look as clean in photos as they do in person. New: a free <a href="#editor">photo editor</a>.</p>
       <div class="stores">
         <span class="soon"><span class="led" aria-hidden="true"></span><span data-i18n="store.app">Coming soon to the App Store</span></span>
         <span class="soon play"><span class="led" aria-hidden="true"></span><span data-i18n="store.play">Coming soon to Google Play</span></span>
@@ -285,7 +286,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
         <a class="dl dark" href="https://testflight.apple.com/join/Wc9429HK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.2A1.9 1.9 0 0 0 6.4 21h11.2a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg><span data-i18n="key.beta">Join the iPhone beta<small>on TestFlight</small></span></a>
         <a class="dl light apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg><span data-i18n="key.apk">Android preview<small class="when-soon">APK coming soon</small><small class="when-ready">Download APK</small></span></a>
       </div>
-      <p class="meta" data-i18n="hero.meta">Try it now: the iPhone beta on TestFlight, or the Android preview as an APK.<br>Free to shoot; Premium is a one-time purchase. iOS 15 or Android 10 or later.</p>
+      <p class="meta" data-i18n="hero.meta">Try it now: the iPhone beta on TestFlight, or the Android preview as an APK.<br>Free to shoot and edit; Premium is a one-time purchase. iOS 15 or Android 10 or later.</p>
     </div>
 
     <figure class="compare-card">
@@ -359,6 +360,25 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
     </div>
   </section>
 
+  <section class="photos" id="editor" aria-labelledby="edit-h">
+    <div class="text">
+      <div class="section-head">
+        <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="edit.brand">Photo editor</span></span>
+        <h2 id="edit-h" data-i18n="edit.h2">Edit your shots</h2>
+        <p data-i18n="edit.p">New in version 1.1.0: open a photo in the roll and tap the sliders next to the heart. Editing is free, and the original is always kept.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="k" data-i18n="edit.filtersK">Filters</span><h3 data-i18n="edit.filtersH">Nine filters plus Original</h3><p data-i18n="edit.filtersP">Vivid, Warm, Cool, Vintage, Fade, Mono and Noir, plus Amber and Phosphor in the colours of old monochrome monitors. Each has an amount.</p></article>
+        <article class="card"><span class="k" data-i18n="edit.adjustK">Adjust</span><h3 data-i18n="edit.adjustH">Seven adjustments</h3><p data-i18n="edit.adjustP">Brightness, contrast, saturation, warmth, tint, fade and vignette. Double-tap a scale to reset it.</p></article>
+        <article class="card"><span class="k">Original</span><h3 data-i18n="edit.originalH">Hold to compare</h3><p data-i18n="edit.originalP">Hold the photo to see the original. "Show edits" switches the edits off without losing them, and "Revert to original" removes them.</p></article>
+        <article class="card"><span class="k">Bokeh · Beta</span><h3 data-i18n="edit.bokehH">Background blur</h3><p data-i18n="edit.bokehP">Blur the room around the TV, at the strength you pick. It finds the TV by itself and can miss an edge. On iPhones with iOS 17 or later, made on the phone itself; the first blur takes a few seconds.</p></article>
+      </div>
+    </div>
+    <div class="shots one">
+      <img src="img/editor.webp" data-i18n-src="img/de/editor.webp" width="600" height="1304" loading="lazy" decoding="async" data-i18n-alt="edit.alt" alt="The photo editor: a TV photo with the Vintage filter at 100 % and the free version's watermark pattern over it, above the Filters, Adjust and Bokeh tabs, a row of filters and the Amount scale.">
+    </div>
+  </section>
+
   <section class="photos" aria-labelledby="photos-h">
     <div class="shots">
       <img src="img/roll.webp" data-i18n-src="img/de/roll.webp" width="600" height="1304" loading="lazy" decoding="async" data-i18n-alt="photos.rollAlt" alt="The roll: photos grouped by day, each marked with the rate it was taken at.">
@@ -373,7 +393,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
       <div class="plans">
         <article class="plan">
           <h3 data-i18n="plan.free">Free</h3>
-          <ul><li data-i18n="plan.free1">Sync, Detect and fine-tuning</li><li data-i18n="plan.free2">All lenses</li><li data-i18n="plan.free3">Full-size photos kept in the app</li></ul>
+          <ul><li data-i18n="plan.free1">Sync, Detect and fine-tuning</li><li data-i18n="plan.free2">All lenses</li><li data-i18n="plan.free4">The photo editor</li><li data-i18n="plan.free3">Full-size photos kept in the app</li></ul>
         </article>
         <article class="plan premium">
           <h3>Premium</h3>
@@ -400,7 +420,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
           <li data-i18n="beta.li3">Beta updates arrive through TestFlight by themselves.</li>
         </ol>
         <a class="dl dark" href="https://testflight.apple.com/join/Wc9429HK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.2A1.9 1.9 0 0 0 6.4 21h11.2a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg><span data-i18n="key.beta">Join the iPhone beta<small>on TestFlight</small></span></a>
-        <p class="note" data-i18n="beta.note">Requires an iPhone with iOS 15 or later.</p>
+        <p class="note" data-i18n="beta.note">Requires an iPhone with iOS 15 or later; the Bokeh beta needs iOS 17 or later.</p>
       </article>
       <article class="card">
         <span class="k">Android · APK</span>
@@ -426,7 +446,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   <section class="privacy" aria-labelledby="privacy-h">
     <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="privacy.brand">Privacy</span></span>
     <h2 id="privacy-h" data-i18n="privacy.h2">No account, no ads, no analytics, no tracking</h2>
-    <p data-i18n="privacy.p">Your photos stay on your device until you export them. The app goes online only for in-app purchases, links you open, and its news: one file from this website, downloaded without sending anything about you. <a href="PRIVACY">Read the privacy policy</a>.</p>
+    <p data-i18n="privacy.p">Your photos stay on your device until you export them, and every edit, the background blur included, is made there. The app goes online only for in-app purchases, links you open, and its news: one file from this website, downloaded without sending anything about you. <a href="PRIVACY">Read the privacy policy</a>.</p>
   </section>
 
   <footer class="foot">
@@ -447,12 +467,12 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "nav.all": "Alle Apps",
   "hero.platforms": "iPhone · Android-Vorschau",
   "hero.subtitle": "Röhrenfernseher ohne Flimmern.",
-  "hero.promo": "Zielen, synchronisieren, auslösen: CRT Retro Cam stimmt den Verschluss auf die Bildwiederholrate deines Bildschirms ab. So wirken Retro-Spiele und alte Monitore im Foto so sauber wie live.",
+  "hero.promo": "Zielen, synchronisieren, auslösen: CRT Retro Cam stimmt den Verschluss auf die Bildwiederholrate deines Bildschirms ab. So wirken Retro-Spiele und alte Monitore im Foto so sauber wie live. Neu: ein <a href='#editor'>Foto-Editor</a>, gratis.",
   "store.app": "Demnächst im App Store",
   "store.play": "Demnächst bei Google Play",
   "key.beta": "Zur iPhone-Beta<small>über TestFlight</small>",
   "key.apk": "Android-Vorschau<small class='when-soon'>APK folgt bald</small><small class='when-ready'>APK laden</small>",
-  "hero.meta": "Jetzt ausprobieren: die iPhone-Beta über TestFlight oder die Android-Vorschau als APK.<br>Fotografieren ist gratis, Premium ein einmaliger Kauf. iOS 15 oder Android 10 oder neuer.",
+  "hero.meta": "Jetzt ausprobieren: die iPhone-Beta über TestFlight oder die Android-Vorschau als APK.<br>Fotografieren und Bearbeiten sind gratis, Premium ein einmaliger Kauf. iOS 15 oder Android 10 oder neuer.",
   "cmp.afterAlt": "Derselbe Röhrenfernseher, fotografiert mit CRT Retro Cam: Das ganze Bild leuchtet, keine Streifen.",
   "cmp.beforeAlt": "Der Röhrenfernseher durch eine normale Handykamera: Ein dunkler Balken verdeckt fast das ganze Bild.",
   "cmp.phone": "HANDYKAMERA",
@@ -493,6 +513,20 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "deck.controlsP": "Löse mit dem Knopf auf dem Bildschirm aus, mit den Lautstärketasten oder mit der Kamerasteuerung auf iPhones, die eine haben.",
   "deck.lookH": "Beige Kiste, sechs Streifen",
   "deck.lookP": "Ein Retro-Look nach beigen Computern, Röhrenfernsehern und VHS-Kassetten, mit einer kurzen Anleitung beim ersten Start.",
+  "edit.brand": "Foto-Editor",
+  "edit.h2": "Bearbeite deine Fotos",
+  "edit.p": "Neu in Version 1.1.0: Öffne ein Foto in der Filmrolle und tippe auf die Regler neben dem Herzen. Bearbeiten ist gratis, und das Original bleibt immer erhalten.",
+  "edit.filtersK": "Filter",
+  "edit.filtersH": "Neun Filter plus Original",
+  "edit.filtersP": "Lebendig, Warm, Kühl, Vintage, Verblasst, Mono und Noir, dazu Bernstein und Phosphor in den Farben alter Monochrom-Monitore. Jeder mit einstellbarer Stärke.",
+  "edit.adjustK": "Anpassen",
+  "edit.adjustH": "Sieben Anpassungen",
+  "edit.adjustP": "Helligkeit, Kontrast, Sättigung, Wärme, Tönung, Verblassen und Vignette. Tippe doppelt auf eine Skala, um sie zurückzusetzen.",
+  "edit.originalH": "Halten zum Vergleichen",
+  "edit.originalP": "Halte das Foto gedrückt, um das Original zu sehen. „Bearbeitung zeigen“ schaltet die Änderungen aus, ohne sie zu verlieren, und „Zum Original zurück“ entfernt sie.",
+  "edit.bokehH": "Hintergrund-Unschärfe",
+  "edit.bokehP": "Mach den Raum um den Fernseher unscharf, in der Stärke, die du wählst. Die Unschärfe findet den Fernseher selbst und kann eine Kante verfehlen. Auf iPhones mit iOS 17 oder neuer, direkt auf dem Gerät; das erste Mal dauert ein paar Sekunden.",
+  "edit.alt": "Der Foto-Editor: ein Fernseher-Foto mit dem Filter Vintage bei 100 % und dem Wasserzeichen-Muster der Gratis-Version darüber, darunter die Tabs Filter, Anpassen und Bokeh, eine Reihe Filter und die Skala für die Stärke.",
   "photos.rollAlt": "Die Filmrolle: Fotos nach Tagen sortiert, Heute und Gestern, jedes mit der Rate markiert, bei der es entstand.",
   "photos.premiumAlt": "Die Premium-Seite: AirDrop & Teilen, In Fotos sichern und Kein Wasserzeichen, mit Upgrade und Käufe wiederherstellen.",
   "photos.brand": "Deine Fotos",
@@ -502,6 +536,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "plan.free1": "Synchronisieren, Suchen und Feinabstimmung",
   "plan.free2": "Alle Objektive",
   "plan.free3": "Fotos in voller Größe in der App",
+  "plan.free4": "Der Foto-Editor",
   "plan.prem1": "AirDrop &amp; Teilen der Originalfotos",
   "plan.prem2": "In Fotos sichern in voller Auflösung",
   "plan.prem3": "Fotos ohne Wasserzeichen-Muster",
@@ -513,7 +548,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "beta.li1": "Installiere Apples TestFlight-App aus dem App Store.",
   "beta.li2": "Öffne die Einladung auf deinem iPhone, nimm sie an und installiere die App.",
   "beta.li3": "Beta-Updates kommen von selbst über TestFlight.",
-  "beta.note": "Erfordert ein iPhone mit iOS 15 oder neuer.",
+  "beta.note": "Erfordert ein iPhone mit iOS 15 oder neuer; die Bokeh-Beta braucht iOS 17 oder neuer.",
   "apk.h3": "Vorschau installieren",
   "apk.li1": "Lade die APK auf deinem Android-Telefon herunter.",
   "apk.li2": "Öffne sie und erlaube deinem Browser, Apps zu installieren, wenn Android fragt.",
@@ -525,7 +560,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "test.key": "CRT-Testbild öffnen (EN)",
   "privacy.brand": "Datenschutz",
   "privacy.h2": "Kein Konto, keine Werbung, keine Analyse, kein Tracking",
-  "privacy.p": "Deine Fotos bleiben auf deinem Gerät, bis du sie exportierst. Die App geht nur für In-App-Käufe, von dir geöffnete Links und ihre Neuigkeiten online: eine Datei von dieser Website, die sie lädt, ohne etwas über dich zu senden. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
+  "privacy.p": "Deine Fotos bleiben auf deinem Gerät, bis du sie exportierst, und jede Bearbeitung, auch die Hintergrund-Unschärfe, entsteht dort. Die App geht nur für In-App-Käufe, von dir geöffnete Links und ihre Neuigkeiten online: eine Datei von dieser Website, die sie lädt, ohne etwas über dich zu senden. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
   "foot.support": "Support (EN)",
   "foot.privacy": "Datenschutzerklärung (EN)",
   "foot.test": "CRT-Testbild (EN)",

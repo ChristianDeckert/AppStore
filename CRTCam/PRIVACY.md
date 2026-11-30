@@ -1,11 +1,12 @@
 # Privacy Policy — CRT Retro Cam
 
-**Last updated: 29 November 2026**
+**Last updated: 30 November 2026**
 
 ## The short version
 
 CRT Retro Cam collects nothing and has no servers of its own. Your photos stay on your device until you
-export one yourself. The app downloads a news file from this website and sends nothing about you
+export one yourself, and editing them, the background blur included, happens on your device. The
+app downloads a news file from this website and sends nothing about you
 with it. Purchases go through Apple's App Store or Google Play. There are no ads, no analytics, no
 accounts and no tracking.
 
@@ -23,8 +24,9 @@ CRT Retro Cam never asks for your location, so its photos carry no location.
 
 Photos you take are kept in CRT Retro Cam's own private storage on your device, together with a small
 file per photo that records when it was taken, the camera and lens, the refresh rate and the
-shutter settings it used, and whether you marked it as a favourite. They do not go to your photo
-library, to iCloud Photos or anywhere else until you export them.
+shutter settings it used, whether you marked it as a favourite, and the edits you made. An edited
+version is kept there as a separate file; the original is never changed. They do not go to your
+photo library, to iCloud Photos or anywhere else until you export them.
 
 With Premium, you export a photo only by choosing to:
 
@@ -35,8 +37,16 @@ With Premium, you export a photo only by choosing to:
 
 Without Premium, photos cannot leave the app.
 
-Deleting a photo in CRT Retro Cam removes it from the app's storage. Deleting the app removes all of its
+Deleting a photo in CRT Retro Cam removes it and its edited versions from the app's storage. Deleting the app removes all of its
 photos that you have not exported.
+
+## Editing
+
+The photo editor works on your device only, and filters and adjustments are rendered there. The
+background blur (Bokeh, a beta on iPhones with iOS 17 or later) estimates the photo's depth with a
+model built into the app, Depth Anything V2 Small in Apple's Core ML format, and finds the TV with
+Apple's Vision framework. Nothing is uploaded or downloaded for it. The depth and outline it finds
+are not stored; only the blurred photo is, if you keep it with **Done**.
 
 ## What else CRT Retro Cam stores on your device
 
@@ -44,7 +54,7 @@ photos that you have not exported.
   grid and the other switches in Settings, whether you have seen the guide, the photo count and
   your answer for the rating card, and which cards you deleted from the Start tab.
 - **A technical log:** each session writes a log of what the camera and the app did (the camera and
-  format used, exposures, refresh rates measured, news downloads, links opened, errors), used to fix
+  format used, exposures, refresh rates measured, edits made and how long they took, news downloads, links opened, errors), used to fix
   problems. It contains no pictures and no personal information, stays on your device, and only the
   newest 20 sessions are kept.
 - **Premium status:** whether Premium is active, derived from the purchase information Apple's
