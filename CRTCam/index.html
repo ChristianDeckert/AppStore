@@ -148,9 +148,6 @@ h1 { font: italic 500 clamp(46px, 7vw, 68px)/1 var(--font-display); letter-spaci
 .dl small { font: 600 11px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 .dl.light { background: linear-gradient(180deg, var(--key-top), var(--card)); color: var(--ink); box-shadow: 0 4px 0 var(--key-edge), 0 12px 18px -8px var(--shade); }
 .dl[href]:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--key-edge); transition-duration: 70ms; }
-/* The APK key turns into a download once it gets an href; until then it is plain text. */
-.dl:not([href]) { box-shadow: 0 2px 0 var(--key-edge); opacity: .88; cursor: default; }
-.dl:not([href]) .when-ready, .dl[href] .when-soon { display: none; }
 .meta { font-size: 14px; color: var(--label); }
 
 /* Before / after */
@@ -224,13 +221,34 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
 .plan.premium h3::before { content: "★"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--s2); color: var(--tube); font: 700 13px/1 var(--font-sans); font-style: normal; }
 .plan ul { padding-left: 1.1em; display: grid; gap: 6px; color: var(--label); font-size: 15px; }
 
-/* Android preview */
+/* Android beta test */
 .early { display: grid; gap: 28px; }
 .early .cards { grid-template-columns: minmax(0, 640px); }
 .early .card { gap: 14px; padding: 24px; }
 .early ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--label); font-size: 15px; }
 .early .note { font-size: 14px; color: var(--label); }
-.early .card .dl { justify-self: start; }
+/* The beta application: posted to FormSubmit, which mails it on and comes back with ?beta=sent. */
+.apply { display: grid; gap: 14px; margin-top: 4px; }
+.apply label { display: grid; gap: 6px; }
+.apply label:not(.consent) > span { font: 600 11px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+.apply input[type="email"], .apply input[type="text"] {
+  font: 400 16px/1.3 var(--font-sans); color: var(--ink); background: var(--ground); border: 0; border-radius: 12px;
+  padding: 12px 14px; box-shadow: inset 0 2px 5px var(--shade); width: 100%;
+}
+.apply input:focus-visible, .apply button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.apply .hint { font-size: 13px; color: var(--label); margin-top: -6px; }
+.apply .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--label); }
+.apply .consent input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+.apply .honey { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.apply button {
+  justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border: 0; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(180deg, var(--key-dark-top), var(--key-dark)); color: var(--on-dark); font: 600 15px/1.1 var(--font-sans);
+  box-shadow: 0 4px 0 var(--key-dark-edge), 0 12px 18px -8px var(--shade);
+}
+.apply button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--key-dark-edge); }
+.thanks { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--ground); font-size: 15px; }
+.thanks[hidden] { display: none; }
+.thanks .led { width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; flex: none; background: var(--s1); box-shadow: 0 0 8px var(--s1); }
 
 /* Test screen */
 .test { display: grid; gap: 14px; padding: 26px; border-radius: 26px; background: var(--vf); color: var(--vf-ink); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .5); }
@@ -274,7 +292,7 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
         <source srcset="img/icon-dark.png" media="(prefers-color-scheme: dark)">
         <img class="app-icon" src="img/icon.png" width="92" height="92" alt="">
       </picture>
-      <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="hero.platforms">iPhone · Android preview</span></span>
+      <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="hero.platforms">iPhone · Android beta</span></span>
       <h1>CRT Retro Cam</h1>
       <p class="subtitle" data-i18n="hero.subtitle">Flicker-free CRT TV photos.</p>
       <p class="promo" data-i18n="hero.promo">Point, sync, shoot: CRT Retro Cam times the shutter to your screen's refresh rate, so retro games and old monitors look as clean in photos as they do in person. New: a free <a href="#editor">photo editor</a>.</p>
@@ -283,9 +301,9 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
         <span class="soon"><span class="led" aria-hidden="true"></span><span data-i18n="store.play">Coming soon to Google Play</span></span>
       </div>
       <div class="cta">
-        <a class="dl light apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg><span data-i18n="key.apk">Android preview<small class="when-soon">APK coming soon</small><small class="when-ready">Download APK</small></span></a>
+        <a class="dl light" href="#beta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 12l2.2 2.2L15.5 10M10.5 18.5h3"/></svg><span data-i18n="key.beta">Android beta test<small>Apply now</small></span></a>
       </div>
-      <p class="meta" data-i18n="hero.meta">Get it for iPhone on the App Store, or try the Android preview as an APK.<br>Free to shoot and edit; Premium is a one-time purchase. iOS 15 or Android 10 or later.</p>
+      <p class="meta" data-i18n="hero.meta">Get it for iPhone on the App Store; for Android, apply for the beta test.<br>Free to shoot and edit; Premium is a one-time purchase. iOS 15 or Android 10 or later.</p>
     </div>
 
     <figure class="compare-card">
@@ -407,20 +425,33 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   <section class="early" id="beta" aria-labelledby="early-h">
     <div class="section-head">
       <span class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-i18n="early.brand">Try it early</span></span>
-      <h2 id="early-h" data-i18n="early.h2">Preview on Android</h2>
-      <p data-i18n="early.p">CRT Retro Cam is on the App Store for iPhone. It is not in Google Play yet, but you can try the Android preview now and tell us what your screens make of it.</p>
+      <h2 id="early-h" data-i18n="early.h2">Beta test on Android</h2>
+      <p data-i18n="early.p">CRT Retro Cam is on the App Store for iPhone. Before it can come to Google Play, it needs testers: join the closed beta test and tell us what your screens make of it.</p>
     </div>
     <div class="cards">
       <article class="card">
-        <span class="k">Android · APK</span>
-        <h3 data-i18n="apk.h3">Install the preview</h3>
+        <span class="k" data-i18n="beta.k">Android · Closed test</span>
+        <h3 data-i18n="beta.h3">Apply for the beta test</h3>
+        <p data-i18n="beta.why">Google asks for a closed test before an app goes public: at least 12 testers who keep it installed for 14 days. You can be one of them.</p>
         <ol>
-          <li data-i18n="apk.li1">Download the APK on your Android phone.</li>
-          <li data-i18n="apk.li2">Open it, and allow your browser to install apps when Android asks.</li>
-          <li data-i18n="apk.li3">Install a newer preview over the old one to update.</li>
+          <li data-i18n="beta.li1">Apply below with the e-mail address of the Google account on your Android phone.</li>
+          <li data-i18n="beta.li2">You get an e-mail with a link to the test. Accept it, then install CRT Retro Cam from Google Play.</li>
+          <li data-i18n="beta.li3">Keep the app installed for at least 14 days and use it now and then. Updates come through Google Play.</li>
         </ol>
-        <a class="dl light apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg><span data-i18n="key.apk">Android preview<small class="when-soon">APK coming soon</small><small class="when-ready">Download APK</small></span></a>
-        <p class="note" data-i18n="apk.note">Requires Android 10 or later and a camera that allows a manual shutter time. Some Android phones don't let apps set the shutter time; CRT Retro Cam cannot sync on them.</p>
+        <p class="thanks" id="beta-thanks" hidden><span class="led" aria-hidden="true"></span><span data-i18n="beta.thanks">Thanks, your application is on its way. The invitation to the test comes by e-mail.</span></p>
+        <form class="apply" action="https://formsubmit.co/deckert.christian@icloud.com" method="POST">
+          <input type="hidden" name="_subject" value="CRT Retro Cam: Android beta test application">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://christiandeckert.github.io/AppStore/CRTCam/?beta=sent#beta">
+          <input type="hidden" name="language" id="beta-language" value="en">
+          <label class="honey" aria-hidden="true">Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label><span data-i18n="beta.email">Google account e-mail</span><input type="email" name="email" required autocomplete="email"></label>
+          <p class="hint" data-i18n="beta.emailHint">The address your Android phone uses for Google Play; the invitation only works for that account.</p>
+          <label><span data-i18n="beta.phone">Phone model (optional)</span><input type="text" name="phone" maxlength="80"></label>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span data-i18n="beta.consent">I agree that my e-mail address goes to the developer through FormSubmit and is used only for the beta test. <a href="PRIVACY#android-beta-test-applications">Privacy policy</a></span></label>
+          <button type="submit" data-i18n="beta.submit">Apply for the beta test</button>
+        </form>
+        <p class="note" data-i18n="beta.note">Requires Android 10 or later and a camera that allows a manual shutter time. Some Android phones don't let apps set the shutter time; CRT Retro Cam cannot sync on them.</p>
       </article>
     </div>
     <p class="note" data-i18n="early.bug">Found a bug? Open an issue at <a href="https://github.com/ChristianDeckert/AppStore/issues">github.com/ChristianDeckert/AppStore/issues</a> with your phone model and system version.</p>
@@ -453,13 +484,13 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "description": "CRT Retro Cam fotografiert Röhrenfernseher und -monitore ohne die dunklen Balken, die ein normales Handyfoto zeigt: Der Verschluss läuft synchron zur Bildwiederholrate des Bildschirms.",
   "lang.label": "Sprache",
   "nav.all": "Alle Apps",
-  "hero.platforms": "iPhone · Android-Vorschau",
+  "hero.platforms": "iPhone · Android-Beta",
   "hero.subtitle": "Röhrenfernseher ohne Flimmern.",
   "hero.promo": "Zielen, synchronisieren, auslösen: CRT Retro Cam stimmt den Verschluss auf die Bildwiederholrate deines Bildschirms ab. So wirken Retro-Spiele und alte Monitore im Foto so sauber wie live. Neu: ein <a href='#editor'>Foto-Editor</a>, gratis.",
   "badge.alt": "Laden im App Store",
   "store.play": "Demnächst bei Google Play",
-  "key.apk": "Android-Vorschau<small class='when-soon'>APK folgt bald</small><small class='when-ready'>APK laden</small>",
-  "hero.meta": "Fürs iPhone gibt es die App im App Store, für Android eine Vorschau als APK.<br>Fotografieren und Bearbeiten sind gratis, Premium ein einmaliger Kauf. iOS 15 oder Android 10 oder neuer.",
+  "key.beta": "Android-Betatest<small>Jetzt bewerben</small>",
+  "hero.meta": "Fürs iPhone gibt es die App im App Store; für Android kannst du dich für den Betatest bewerben.<br>Fotografieren und Bearbeiten sind gratis, Premium ein einmaliger Kauf. iOS 15 oder Android 10 oder neuer.",
   "cmp.afterAlt": "Derselbe Röhrenfernseher, fotografiert mit CRT Retro Cam: Das ganze Bild leuchtet, keine Streifen.",
   "cmp.beforeAlt": "Der Röhrenfernseher durch eine normale Handykamera: Ein dunkler Balken verdeckt fast das ganze Bild.",
   "cmp.phone": "HANDYKAMERA",
@@ -529,13 +560,21 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
   "plan.prem3": "Fotos ohne Wasserzeichen-Muster",
   "photos.meta": "Premium ist ein einmaliger In-App-Kauf, kein Abo, und gilt für jedes Foto, auch für die, die du vorher gemacht hast.",
   "early.brand": "Früh ausprobieren",
-  "early.h2": "Vorschau auf Android",
-  "early.p": "Fürs iPhone ist CRT Retro Cam im App Store. Bei Google Play ist die App noch nicht, aber die Android-Vorschau kannst du schon jetzt ausprobieren und uns erzählen, wie sie sich an deinen Bildschirmen schlägt.",
-  "apk.h3": "Vorschau installieren",
-  "apk.li1": "Lade die APK auf deinem Android-Telefon herunter.",
-  "apk.li2": "Öffne sie und erlaube deinem Browser, Apps zu installieren, wenn Android fragt.",
-  "apk.li3": "Zum Aktualisieren installierst du eine neuere Vorschau über die alte.",
-  "apk.note": "Erfordert Android 10 oder neuer und eine Kamera, die eine manuelle Verschlusszeit erlaubt. Manche Android-Telefone lassen Apps die Verschlusszeit nicht einstellen; dort kann CRT Retro Cam nicht synchronisieren.",
+  "early.h2": "Betatest auf Android",
+  "early.p": "Fürs iPhone ist CRT Retro Cam im App Store. Bevor die App zu Google Play kommt, braucht sie Tester: Mach beim geschlossenen Betatest mit und erzähl uns, wie sie sich an deinen Bildschirmen schlägt.",
+  "beta.k": "Android · Geschlossener Test",
+  "beta.h3": "Für den Betatest bewerben",
+  "beta.why": "Google verlangt einen geschlossenen Test, bevor eine App öffentlich wird: mindestens 12 Tester, die sie 14 Tage lang installiert lassen. Du kannst einer davon sein.",
+  "beta.li1": "Bewirb dich unten mit der E-Mail-Adresse des Google-Kontos auf deinem Android-Telefon.",
+  "beta.li2": "Du bekommst eine E-Mail mit einem Link zum Test. Nimm ihn an und installiere CRT Retro Cam dann aus Google Play.",
+  "beta.li3": "Lass die App mindestens 14 Tage installiert und nutze sie ab und zu. Updates kommen über Google Play.",
+  "beta.thanks": "Danke, deine Bewerbung ist unterwegs. Die Einladung zum Test kommt per E-Mail.",
+  "beta.email": "E-Mail deines Google-Kontos",
+  "beta.emailHint": "Die Adresse, mit der dein Android-Telefon Google Play nutzt; die Einladung gilt nur für dieses Konto.",
+  "beta.phone": "Telefonmodell (optional)",
+  "beta.consent": "Ich bin einverstanden, dass meine E-Mail-Adresse über FormSubmit an den Entwickler geht und nur für den Betatest genutzt wird. <a href='PRIVACY#android-beta-test-applications' hreflang='en'>Datenschutzerklärung (EN)</a>",
+  "beta.submit": "Für den Betatest bewerben",
+  "beta.note": "Erfordert Android 10 oder neuer und eine Kamera, die eine manuelle Verschlusszeit erlaubt. Manche Android-Telefone lassen Apps die Verschlusszeit nicht einstellen; dort kann CRT Retro Cam nicht synchronisieren.",
   "early.bug": "Fehler gefunden? Eröffne ein Issue auf <a href='https://github.com/ChristianDeckert/AppStore/issues'>github.com/ChristianDeckert/AppStore/issues</a>, mit deinem Telefonmodell und der Systemversion.",
   "test.h2": "Kein Röhrenfernseher zur Hand?",
   "test.p": "Mit dem CRT-Testbild springt ein Computermonitor für einen Röhrenfernseher ein. Ein echtes Flimmern für die Kamera braucht einen schnellen Monitor mit 120 Hz oder mehr; auf einem 60-Hz-Monitor zeigt die Seite rollende Balken, die den Effekt vorführen.",
@@ -552,14 +591,11 @@ html:lang(de) .early .note a { overflow-wrap: anywhere; }
 <script>
 (() => {
   'use strict';
-  // The Android preview's APK (in apk/); both APK keys download it. Empty turns them back into
-  // "coming soon".
-  const APK_URL = 'apk/CRTRetroCam-1.1.0-4.apk';
-  if (APK_URL) {
-    for (const a of document.querySelectorAll('a.apk')) {
-      a.href = APK_URL;
-      a.setAttribute('download', '');
-    }
+  // The beta application tells which language to answer in, and FormSubmit comes back with
+  // ?beta=sent once it has passed it on.
+  document.getElementById('beta-language').value = document.documentElement.lang || 'en';
+  if (new URLSearchParams(location.search).get('beta') === 'sent') {
+    document.getElementById('beta-thanks').hidden = false;
   }
 
   const box = document.getElementById('compare');

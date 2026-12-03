@@ -2,23 +2,23 @@
   "version": 1,
   "items": [
     {
-      "id": "android-preview",
-      "date": "2026-11-28",
+      "id": "android-beta-test",
+      "date": "2026-12-02",
       "headline": {
-        "en": "CRT Retro Cam for Android: the first preview",
-        "de": "CRT Retro Cam für Android: die erste Vorschau",
-        "ja": "Android版CRT Retro Cam：最初のプレビュー",
-        "es": "CRT Retro Cam para Android: la primera versión preliminar",
-        "it": "CRT Retro Cam per Android: la prima anteprima",
-        "zh": "Android 版 CRT Retro Cam：首个预览版"
+        "en": "Help bring CRT Retro Cam to Google Play",
+        "de": "Hilf CRT Retro Cam zu Google Play",
+        "ja": "CRT Retro CamをGoogle Playへ",
+        "es": "Ayuda a llevar CRT Retro Cam a Google Play",
+        "it": "Aiuta CRT Retro Cam ad arrivare su Google Play",
+        "zh": "帮助 CRT Retro Cam 登上 Google Play"
       },
       "subheadline": {
-        "en": "Beta testers can now download the first preview version as an APK from the website.",
-        "de": "Betatester können die erste Vorschauversion jetzt als APK von der Website laden.",
-        "ja": "ベータテスターの方は、最初のプレビュー版をウェブサイトからAPKでダウンロードできます。",
-        "es": "Los probadores beta ya pueden descargar la primera versión preliminar como APK desde la web.",
-        "it": "I beta tester possono ora scaricare la prima versione di anteprima come APK dal sito.",
-        "zh": "Beta 测试者现在可以从网站下载首个预览版的 APK。"
+        "en": "Apply on the website for the closed Android beta test.",
+        "de": "Bewirb dich auf der Website für den geschlossenen Android-Betatest.",
+        "ja": "ウェブサイトからAndroidのクローズドベータテストに応募できます。",
+        "es": "Apúntate en la web a la prueba beta cerrada de Android.",
+        "it": "Candidati sul sito per il beta test chiuso di Android.",
+        "zh": "在网站上报名参加 Android 封闭 Beta 测试。"
       },
       "image": "img/news-android-preview.webp",
       "url": "https://christiandeckert.github.io/AppStore/CRTCam/#beta"

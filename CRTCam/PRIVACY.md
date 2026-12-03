@@ -1,6 +1,6 @@
 # Privacy Policy — CRT Retro Cam
 
-**Last updated: 30 November 2026**
+**Last updated: 2 December 2026**
 
 ## The short version
 
@@ -8,7 +8,8 @@ CRT Retro Cam collects nothing and has no servers of its own. Your photos stay o
 export one yourself, and editing them, the background blur included, happens on your device. The
 app downloads a news file from this website and sends nothing about you
 with it. Purchases go through Apple's App Store or Google Play. There are no ads, no analytics, no
-accounts and no tracking.
+accounts and no tracking. The one place that asks for personal data is this website's form for the
+Android beta test: your e-mail address, for the invitation (see below).
 
 ## The camera
 
@@ -117,6 +118,24 @@ On Android, CRT Retro Cam works the same way, with these differences:
 - **Sharing** hands a photo to Android's share sheet, for example for Quick Share.
 - **Web pages** open in Custom Tabs, which uses your default browser. The rating card appears only
   when the app was installed from Google Play.
+
+## Android beta test applications
+
+Before CRT Retro Cam can be published on Google Play, Google requires a closed test with testers.
+The form in the beta section of this website collects them. It is part of the website, not of the
+app.
+
+- **What is sent:** the e-mail address of your Google account, your phone model if you enter it,
+  your agreement, and the language of the page.
+- **How:** the form goes to FormSubmit (formsubmit.co), a service that passes it on to the developer
+  by e-mail. FormSubmit keeps submissions for 30 days. Its privacy policy applies:
+  https://formsubmit.co/privacy.pdf
+- **What for:** only to add your address to the closed test in Google Play and to write to you
+  about the test. It is not passed on to anyone else and not used for anything else.
+- **How long:** your application is deleted when the test ends, or earlier if you ask. Google Play
+  handles your part in the test under Google's privacy policy: https://policies.google.com/privacy
+- **Your rights:** you can ask what is stored about you, have it corrected or deleted, and withdraw
+  your agreement at any time, by e-mail to deckert.christian@icloud.com.
 
 ## Data collection
 
