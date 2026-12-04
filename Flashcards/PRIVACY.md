@@ -1,6 +1,6 @@
 # Privacy Policy — Flashcards
 
-**Last updated: 19 November 2026**
+**Last updated: 4 December 2026**
 
 ## The short version
 
@@ -26,9 +26,23 @@ the device.
 
 When you tap a language while writing a card, Flashcards sends the text on the card's front and the
 chosen language to Google's translation service (translate.googleapis.com) and shows the result.
-Like any internet request, this includes your device's IP address. Nothing is sent unless you tap a
-language, and no account or identifier of yours is sent. Google's privacy policy applies:
+When you add cards from a screenshot, the same happens for each text you picked. Like any internet
+request, this includes your device's IP address. Nothing is sent unless you tap a language or pick
+texts from a screenshot, and no account or identifier of yours is sent. Google's privacy policy applies:
 https://policies.google.com/privacy
+
+## Cards from screenshots
+
+When you share a screenshot or photo with Flashcards, or pick one in the app, the text in it is
+recognized on your device with Apple's text recognition. The image is not stored and never leaves
+your device. Only the texts you pick are translated, as described under Translation, and cards you
+pick in the share sheet wait in storage shared between Flashcards and its extensions on your device
+until you open the app.
+
+## Home Screen widget
+
+The Card of the Day widget shows cards from one of your piles. The app keeps a copy of those cards
+in storage shared with the widget, on your device only.
 
 ## Sharing piles
 

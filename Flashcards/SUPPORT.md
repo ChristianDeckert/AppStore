@@ -20,6 +20,16 @@ While writing a card, tap a language above it, for example **ES**, and the front
 the back for you. Thirteen languages are available. Translation needs an internet connection; you
 can always edit the result or write the back yourself.
 
+## Cards from screenshots
+
+- In Photos or right after taking a screenshot, tap the share button and choose **Flashcards**. Or
+  open a pile and tap the screenshot button at the top.
+- Tap the texts you want. With two or more picked, choose **A card each** or **All in one card**,
+  for example for a sentence that wraps over several lines.
+- Check the cards: the backs are translated for you, and you can edit both sides.
+- Choose a pile, or start a new one. Cards added from the share sheet appear the next time you open
+  Flashcards.
+
 ## Training
 
 - Tap **Start training** in a pile. Read the card, say the answer out loud, then tap **Flip**.
@@ -27,6 +37,14 @@ can always edit the result or write the back yourself.
 - The swap button at the top shows the backs first, for training in the other direction.
 - When every card is known, the pile is cleared and you see your time and retries. Tap
   **Shuffle and go again** for another run.
+- Cards you missed in your latest run get a **Missed** sticker in the pile, and the pile shows how
+  many are left to practice. A run where you know the card right away removes the sticker.
+
+## Card of the Day widget
+
+Touch and hold the Home Screen, tap **Edit**, then **Add Widget**, and choose **Flashcards**. The
+widget shows a card from the pile you're learning, the cards you missed first, and a new card every
+few hours. Tap the card to flip it; the medium widget's **Open pile** button opens the pile.
 
 ## Example piles
 
