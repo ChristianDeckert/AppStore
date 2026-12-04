@@ -54,7 +54,10 @@ away. Delete it whenever you like.
   song's menu under **Add to playlist › New playlist…**. To turn a folder into a playlist, long-press
   it and choose **Make playlist from folder**. Open a playlist to reorder or remove its songs.
 - **Collections.** The Library screen shows **Recently played**, and the collections
-  **Favourites**, **Most played**, **Recently added** and **Music videos**.
+  **Favourites**, **Most played**, **Recently added** and **Music videos**. **Recently added** lists
+  the songs and videos that arrived in the last 30 days, however they came in (import, Finder, the
+  Files app or another app); the music that was already there when you started using My Music 2
+  doesn't count, so the collection only appears once something new arrives.
 - **Sorting and layout.** Sort a folder by title, artist, album, track number or date added, and
   switch between list and grid. Both are remembered per folder.
 
