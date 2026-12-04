@@ -1,12 +1,13 @@
 # Privacy Policy — My Music
 
-**Last updated: 30 November 2026**
+**Last updated: 4 December 2026**
 
 ## The short version
 
 My Music collects nothing and has no servers of its own. Your music stays on your device. When you
-search for a cover, your search term is sent to Apple's iTunes Search service. Purchases go through
-Apple's App Store. There are no ads, no analytics, no accounts and no tracking.
+search for a cover, your search term is sent to Apple's iTunes Search service. When a bookmark is named
+after the song playing there, an audio fingerprint of a few seconds is sent to Apple's Shazam service.
+Purchases go through Apple's App Store. There are no ads, no analytics, no accounts and no tracking.
 
 ## Your music files
 
@@ -42,8 +43,8 @@ remove that data; deleting the app removes all of it, including your music.
 
 ## Network
 
-My Music has two network connections: the cover search, and in-app purchases through Apple's App
-Store.
+My Music has three network connections: the cover search, song recognition for bookmarks, and in-app
+purchases through Apple's App Store.
 
 **Cover search.** When you open **Update artwork…** on a song or folder, the search field is
 filled in with the song's artist and album (or its title), or the folder's name, and My Music
@@ -53,6 +54,14 @@ matching covers from Apple. When you choose a cover, the large image is download
 Like any internet request, this includes your device's IP address. Nothing else is sent: no
 account, no identifier and no other information about your library. Apple's privacy policy
 applies: https://www.apple.com/legal/privacy/
+
+**Song recognition for bookmarks.** When you add a bookmark, or choose **Identify song** or
+**Identify all songs**, My Music reads a few seconds of that song from the file on your device and turns
+them into an audio signature with Apple's ShazamKit. Only this signature, a fingerprint from which the
+audio can't be rebuilt, is sent to Apple's Shazam service, which answers with the song's title and
+artist. The audio itself, your file names and your library never leave the device, and the microphone
+is never used. You can turn this off in **Settings › Identify songs with Shazam**. Apple's privacy
+policy applies.
 
 **In-app purchases.** Premium is an Apple in-app purchase. Buying it, restoring it and checking
 whether it is active go through Apple's App Store with StoreKit, Apple's purchase framework. Apple

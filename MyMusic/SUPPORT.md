@@ -71,6 +71,17 @@ away. Delete it whenever you like.
   **⋯ › Add bookmark…**. Bookmarks appear as dots on the scrub ring; while you drag the ring it
   snaps onto a bookmark and shows its name. In the bookmarks list, tap one to play from there,
   swipe to delete it, or long-press to rename it.
+- **Song names for bookmarks:** a new bookmark is named after the song playing at that moment
+  ("Artist – Title"), found with Shazam. If no song is found, **Suggest name** tries again a little
+  further into the song. Long-press a bookmark › **Identify song**, or use **⋯ › Identify all songs**
+  in the bookmarks list to name every bookmark that still has a numbered name. Names you typed are
+  never replaced. Turn it off in **⋯ › Settings › Identify songs with Shazam**.
+- **Tracklists:** in the bookmarks list, **⋯ › Import tracklist…** turns a pasted tracklist into
+  bookmarks: one track per line with its start time, such as `12:34 Artist – Title` or
+  `[1:02:33] Artist – Title`. Lines without a time are skipped, and so are lines within two seconds of
+  a bookmark you already have.
+- **Continue listening:** unfinished long files appear at the top of the Library screen with the time
+  left; tap one to continue. Long-press › **Remove from Continue listening** starts it over next time.
 - **Long files** (20 minutes or more, such as festival sets, DJ mixes or audiobooks) get **15 s
   back** and **15 s forward** buttons in the full player and on the lock screen, and continue where
   you left them when you come back to them later.
