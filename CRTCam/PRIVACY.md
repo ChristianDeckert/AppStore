@@ -1,6 +1,6 @@
 # Privacy Policy — CRT Retro Cam
 
-**Last updated: 2 December 2026**
+**Last updated: 5 December 2026**
 
 ## The short version
 
@@ -38,6 +38,12 @@ With Premium, you export a photo only by choosing to:
 
 Without Premium, photos cannot leave the app.
 
+What you save or share is a copy. It carries what the camera writes into every photo (when it was
+taken, the phone's model and the exposure) plus, from CRT Retro Cam, the refresh rate the photo
+was synced to, its shutter speed, and the app's name and version, for example "CRT Retro Cam:
+synced to 59.940 Hz, exposure 1/60 s". It never carries a location, the names of your saved
+screens or anything else about you. The photo in CRT Retro Cam's own storage stays as it is.
+
 Deleting a photo in CRT Retro Cam removes it and its edited versions from the app's storage. Deleting the app removes all of its
 photos that you have not exported.
 
@@ -51,6 +57,8 @@ are not stored; only the blurred photo is, if you keep it with **Done**.
 
 ## What else CRT Retro Cam stores on your device
 
+- **Saved screens:** the screens you saved, each with the name you gave it, its refresh rate,
+  shutter setting and lens, and which one you used last.
 - **Preferences:** the refresh rate to start with, whether the controls are folded, the viewfinder
   grid and the other switches in Settings, whether you have seen the guide, the photo count and
   your answer for the rating card, and which cards you deleted from the Start tab.
