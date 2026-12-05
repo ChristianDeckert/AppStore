@@ -2,6 +2,31 @@
   "version": 1,
   "items": [
     {
+      "id": "update-1-2-0",
+      "date": "2026-12-05",
+      "platforms": [
+        "ios"
+      ],
+      "headline": {
+        "en": "Version 1.2: crop, straighten, saved screens",
+        "de": "Version 1.2: Zuschneiden, Begradigen, Bildschirme sichern",
+        "ja": "バージョン1.2：切り抜き、傾き補正、画面の保存",
+        "es": "Versión 1.2: recorta, endereza y guarda pantallas",
+        "it": "Versione 1.2: ritaglia, raddrizza, salva gli schermi",
+        "zh": "1.2 版：裁剪、拉直、保存屏幕"
+      },
+      "subheadline": {
+        "en": "Update in the App Store: the editor crops and straightens, saved screens remember your TVs, and exported photos carry their sync rate.",
+        "de": "Jetzt im App Store: Der Editor schneidet zu und begradigt, gesicherte Bildschirme merken sich deine Fernseher, und exportierte Fotos tragen ihre Rate.",
+        "ja": "App Storeでアップデート：エディタで切り抜きと傾き補正ができ、保存した画面がテレビを覚え、書き出した写真には同期レートが入ります。",
+        "es": "Actualiza en el App Store: el editor recorta y endereza, las pantallas guardadas recuerdan tus televisores y las fotos exportadas llevan su frecuencia.",
+        "it": "Aggiorna dall'App Store: l'editor ritaglia e raddrizza, gli schermi salvati ricordano i tuoi televisori e le foto esportate riportano la frequenza.",
+        "zh": "在 App Store 更新：编辑器可裁剪和拉直，保存的屏幕会记住你的电视，导出的照片带有同步刷新率。"
+      },
+      "image": "img/news-update-1-2.webp",
+      "url": "https://apps.apple.com/app/id6840106987"
+    },
+    {
       "id": "android-beta-test",
       "date": "2026-12-02",
       "headline": {
