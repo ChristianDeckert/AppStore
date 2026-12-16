@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DPS Calculator</title>
+<meta name="description" content="DPS Calculator is a damage calculator for Tom Clancy's The Division 2: enter your weapon stats, switch on talents, gear sets and exotics, and see your sustained and burst DPS against armor and health.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DPS Calculator">
+<meta property="og:description" content="A damage calculator for The Division 2: sustained and burst DPS against armor and health, in and out of cover, with every number explained. Free for iPhone.">
+<meta property="og:url" content="https://christiandeckert.github.io/AppStore/DPSCalculator/">
+<meta property="og:image" content="https://christiandeckert.github.io/AppStore/DPSCalculator/img/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root {
+  /* The app icon: an orange ring and squared black letters on grey concrete. */
+  --bg: #0E0F11;
+  --panel: #17191C;
+  --line: #2C2F34;
+  --orange: #FF6A12;
+  --orange-text: #FF8A45;
+  --concrete: #E7E7E7;
+  --ink: #F1F1EF;
+  --muted: #A9ACB1;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-din: "DIN Condensed", "DIN Alternate", Bahnschrift, "Arial Narrow", sans-serif;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font: 400 16px/1.55 var(--font);
+  background: radial-gradient(80% 50% at 85% 0%, rgba(255, 106, 18, .16), transparent 60%) no-repeat, var(--bg);
+}
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+h2 { text-wrap: balance; }
+a { color: var(--orange-text); }
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter-r) 56px var(--gutter); display: grid; gap: 80px; }
+/* Grid tracks default to their content's min width, so wide children would widen the page. */
+.page, .hero, .intro, .section, .mods { grid-template-columns: minmax(0, 1fr); }
+
+.label { font: 700 15px/1 var(--font-din); letter-spacing: .16em; text-transform: uppercase; color: var(--orange-text); }
+.label::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 2px solid var(--orange); border-radius: 50%; vertical-align: 1px; }
+h2 { font: 700 clamp(32px, 5vw, 48px)/1 var(--font-din); text-transform: uppercase; letter-spacing: .01em; }
+.section { display: grid; gap: 28px; }
+.section-head { display: grid; gap: 10px; max-width: 62ch; }
+.section-head p, .card p, .mods p { color: var(--muted); }
+
+/* Site header */
+.site-head {
+  position: sticky; top: 0; z-index: 10;
+  padding: env(safe-area-inset-top, 0px) var(--gutter-r) 0 var(--gutter);
+  background: rgba(14, 15, 17, .78); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+.site-head .bar { max-width: 1120px; margin: 0 auto; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-head .home { display: inline-flex; align-items: center; gap: 6px; margin-left: -6px; padding: 6px 10px 6px 4px; font: 700 16px/1 var(--font-din); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.site-head .home:hover { color: var(--ink); }
+.site-head .home svg { width: 16px; height: 16px; color: var(--orange); }
+.site-head .here { display: inline-flex; align-items: center; gap: 9px; min-width: 0; font: 700 19px/1 var(--font-din); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.site-head .here img { width: 26px; height: 26px; border-radius: 22.37%; }
+.site-head .lang-switch { margin-left: auto; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .05); box-shadow: 0 0 0 1px var(--line); }
+.site-head .lang-switch a { padding: 5px 9px; border-radius: 999px; font: 700 13px/1 var(--font-din); letter-spacing: .1em; text-decoration: none; color: var(--muted); }
+.site-head .lang-switch a:hover { color: var(--ink); }
+.site-head .lang-switch a[aria-current] { background: var(--orange); color: var(--bg); }
+@media (max-width: 420px) { .site-head .here-name { display: none; } }
+
+/* Hero */
+.hero { display: grid; gap: 48px; align-items: center; padding-top: 32px; }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); padding-top: 56px; } }
+.intro { display: grid; gap: 18px; justify-items: start; }
+.app-id { display: flex; align-items: center; gap: 16px; }
+.app-icon { width: 88px; height: 88px; border-radius: 22.37%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 18px 40px -14px rgba(255, 106, 18, .55); }
+.platforms { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(54px, 9vw, 92px)/.92 var(--font-din); text-transform: uppercase; letter-spacing: .005em; }
+h1 span { color: var(--orange); }
+.tagline { font: 700 clamp(22px, 3vw, 28px)/1.1 var(--font-din); text-transform: uppercase; letter-spacing: .03em; color: var(--concrete); }
+.promo { color: var(--muted); max-width: 50ch; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
+.store img { height: 48px; width: auto; }
+.meta { font-size: 14px; color: var(--muted); }
+
+/* The damage model, drawn as a HUD panel inside the icon's ring */
+.model { position: relative; display: grid; gap: 14px; justify-self: center; width: min(100%, 470px); padding: 26px 0; isolation: isolate; }
+.model::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(112%, calc(100vw - 16px)); aspect-ratio: 1; transform: translate(-50%, -52%);
+  border-radius: 50%; border: clamp(16px, 3.6vw, 30px) solid var(--orange); opacity: .9;
+  box-shadow: 0 0 60px -10px rgba(255, 106, 18, .6), inset 0 0 60px -10px rgba(255, 106, 18, .45);
+}
+.hud {
+  position: relative; display: grid; gap: 16px; padding: 22px 20px; border-radius: 6px;
+  background: rgba(23, 25, 28, .92); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(0, 0, 0, .9);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+/* Corner brackets, like a target readout */
+.hud::before, .hud::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--orange); }
+.hud::before { left: -1px; top: -1px; border-left-width: 3px; border-top-width: 3px; }
+.hud::after { right: -1px; bottom: -1px; border-right-width: 3px; border-bottom-width: 3px; }
+.hud-title { font: 700 15px/1 var(--font-din); letter-spacing: .16em; text-transform: uppercase; color: var(--orange-text); }
+.terms { list-style: none; padding: 0; display: grid; gap: 8px; }
+.terms li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 4px; background: rgba(255, 255, 255, .04); border-left: 3px solid var(--orange); }
+.terms i { grid-row: span 2; font: 700 22px/1 var(--font-din); font-style: normal; color: var(--orange); text-align: center; }
+.terms b { font: 700 20px/1.1 var(--font-din); text-transform: uppercase; letter-spacing: .03em; }
+.terms span { grid-column: 2; font-size: 14px; color: var(--muted); }
+.against { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.against > span { font: 700 14px/1 var(--font-din); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.chips li { padding: 6px 10px; border-radius: 4px; font-size: 13px; font-weight: 600; background: rgba(255, 106, 18, .12); box-shadow: inset 0 0 0 1px rgba(255, 106, 18, .45); }
+/* The ring runs behind the caption on wide screens, so the caption gets the page colour as a label. */
+.model figcaption { justify-self: center; padding: 4px 12px; border-radius: 4px; background: var(--bg); font-size: 14px; color: var(--muted); text-align: center; }
+
+/* Cards */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.card { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 6px; background: linear-gradient(180deg, var(--panel), var(--bg)); box-shadow: 0 0 0 1px var(--line); }
+.card::before { content: ""; position: absolute; left: -1px; top: -1px; width: 14px; height: 14px; border: 0 solid var(--orange); border-left-width: 3px; border-top-width: 3px; }
+.card h3 { font: 700 23px/1.05 var(--font-din); text-transform: uppercase; letter-spacing: .03em; }
+
+/* Modifiers */
+.mods { display: grid; gap: 24px; align-items: center; padding: 30px; border-radius: 6px; background: radial-gradient(70% 120% at 0% 50%, rgba(255, 106, 18, .16), transparent 60%), var(--panel); box-shadow: 0 0 0 1px var(--line); }
+@media (min-width: 760px) { .mods { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } }
+.count { display: grid; place-items: center; width: 180px; aspect-ratio: 1; justify-self: center; border-radius: 50%; border: 16px solid var(--orange); font: 700 76px/1 var(--font-din); padding-top: .08em; }
+.mods .text { display: grid; gap: 12px; }
+.mods p { max-width: 62ch; }
+
+/* Fan project, privacy and footer */
+.fan, .privacy { display: grid; gap: 10px; padding: 28px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+.fan { background: var(--panel); }
+.fan p { color: var(--muted); max-width: 72ch; }
+.privacy { background: linear-gradient(135deg, #1D1E22, var(--bg)); }
+.privacy p { color: var(--muted); max-width: 70ch; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
+.foot a { color: var(--muted); }
+.foot .legal { margin-left: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="bar">
+    <a class="home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="nav.all">All apps</span></a>
+    <nav class="lang-switch" aria-label="Language" data-i18n-aria="lang.label"><a href="?lang=de" hreflang="de" lang="de" title="Deutsch">DE</a><a href="?lang=en" hreflang="en" lang="en" title="English">EN</a></nav>
+    <span class="here"><img src="img/icon-192.webp" width="26" height="26" alt=""><span class="here-name">DPS Calculator</span></span>
+  </div>
+</header>
+<main class="page">
+
+  <header class="hero">
+    <div class="intro">
+      <div class="app-id">
+        <img class="app-icon" src="img/icon.png" width="88" height="88" alt="">
+        <span class="platforms">iPhone</span>
+      </div>
+      <h1><span>DPS</span> Calculator</h1>
+      <p class="tagline" data-i18n="tagline">Know what your build really does.</p>
+      <p class="promo" data-i18n="promo">A damage calculator for Tom Clancy's The Division 2. Enter the values from the in-game Weapon Stats page, switch on your talents, gear sets and exotics, and see your sustained and burst DPS against armor and health, in and out of cover.</p>
+      <div class="cta">
+        <a class="store" href="https://apps.apple.com/app/id1456609348"><img src="../badges/app-store.svg" width="144" height="48" data-i18n-alt="badge.alt" alt="Download on the App Store"></a>
+        <span class="meta" data-i18n="meta">Free. No ads, no account.<br>Requires iOS 18 or later.</span>
+      </div>
+    </div>
+
+    <figure class="model">
+      <div class="hud">
+        <p class="hud-title" data-i18n="model.title">How a hit is built</p>
+        <ol class="terms">
+          <li><i aria-hidden="true"></i><b data-i18n="model.wd">Weapon damage</b><span data-i18n="model.wd.note">Your weapon damage bonuses add up</span></li>
+          <li><i aria-hidden="true">×</i><b data-i18n="model.twd">Total weapon damage</b><span data-i18n="model.own">A multiplier of its own</span></li>
+          <li><i aria-hidden="true">×</i><b data-i18n="model.amp">Amplified damage</b><span data-i18n="model.own">A multiplier of its own</span></li>
+          <li><i aria-hidden="true">×</i><b data-i18n="model.crit">Crit and headshot damage</b><span data-i18n="model.crit.note">Added together on a critical headshot</span></li>
+        </ol>
+        <div class="against">
+          <span data-i18n="model.against">Against</span>
+          <ul class="chips">
+            <li data-i18n="chip.armor">Armor</li><li data-i18n="chip.health">Health</li><li data-i18n="chip.cover">In cover</li><li data-i18n="chip.open">Out of cover</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption data-i18n="model.cap">The community damage model, as DPS Calculator uses it.</figcaption>
+    </figure>
+  </header>
+
+  <section class="section" aria-labelledby="results-h">
+    <div class="section-head">
+      <span class="label" data-i18n="results.label">The results</span>
+      <h2 id="results-h" data-i18n="results.h2">Every number, explained</h2>
+      <p data-i18n="results.p">DPS Calculator shows what your weapon does in a fight, and for each number it explains how it is built.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 data-i18n="dps.h3">Sustained and burst DPS</h3>
+        <p data-i18n="dps.p">Two damage-per-second figures for your weapon: sustained DPS and burst DPS.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="hits.h3">Body, head and crit</h3>
+        <p data-i18n="hits.p">The damage of a body hit, a headshot and a critical hit.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="targets.h3">Armor and health</h3>
+        <p data-i18n="targets.p">Every hit against armor and against health, in cover and out of cover.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="mixed.h3">Mixed fight</h3>
+        <p data-i18n="mixed.p">A “mixed fight” average that brings it all together in one number.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mods" aria-labelledby="mods-h">
+    <span class="count" aria-hidden="true">69</span>
+    <div class="text">
+      <span class="label" data-i18n="mods.label">Your build</span>
+      <h2 id="mods-h" data-i18n="mods.h2">69 talents, gear sets and exotics</h2>
+      <p data-i18n="mods.p1">Copy the values from the in-game Weapon Stats page, then switch on the modifiers of your build. The data is as of Year 8 Season 3 “Red Horizon”.</p>
+      <p data-i18n="mods.p2">The calculation follows the community damage model: weapon damage bonuses add up, total weapon damage and amplified damage are separate multipliers, and crit and headshot damage add together.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="section-head">
+      <span class="label" data-i18n="more.label">More</span>
+      <h2 id="more-h" data-i18n="more.h2">A map, the sources and a soundtrack</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 data-i18n="map.h3">Map</h3>
+        <p data-i18n="map.p">The Map tab opens the community map site division2map.com right in the app.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="sources.h3">Sources</h3>
+        <p data-i18n="sources.p">An info screen lists the sources the app is built on.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="video.h3">Video and soundtrack</h3>
+        <p data-i18n="video.p">Gameplay video plays in the background, with a soundtrack. Turn either off whenever you like.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="source.h3">Open source</h3>
+        <p data-i18n="source.p">The source code is on <a href="https://github.com/ChristianDeckert/Division2FanApp">GitHub</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="fan" aria-labelledby="fan-h">
+    <span class="label" id="fan-h" data-i18n="fan.label">A fan project</span>
+    <p data-i18n="fan.p">DPS Calculator is a fan project and is not affiliated with Ubisoft, Massive Entertainment or Red Storm. All trademarks belong to their respective owners and are used for informational purposes only.</p>
+  </section>
+
+  <section class="privacy" aria-labelledby="privacy-h">
+    <span class="label" data-i18n="privacy.label">Privacy</span>
+    <h2 id="privacy-h" data-i18n="privacy.h2">No account, no ads, no analytics, no tracking</h2>
+    <p data-i18n="privacy.p">DPS Calculator collects no data. Your inputs and settings stay on your iPhone. The Map tab shows division2map.com, a third-party website with its own privacy policy. <a href="PRIVACY" hreflang="en">Read the privacy policy</a>.</p>
+  </section>
+
+  <footer class="foot">
+    <a href="SUPPORT" hreflang="en" data-i18n="foot.support">Support</a>
+    <a href="PRIVACY" hreflang="en" data-i18n="foot.privacy">Privacy policy</a>
+    <a href="../" data-i18n="nav.all">All apps</a>
+    <span class="legal">© 2026 Christian Deckert · <a href="mailto:deckert.christian@icloud.com">deckert.christian@icloud.com</a></span>
+  </footer>
+</main>
+
+<script type="application/json" id="strings-de">
+{
+  "description": "DPS Calculator ist ein Schadensrechner für Tom Clancy's The Division 2: Gib deine Waffenwerte ein, schalte Talente, Ausrüstungssets und Exotics dazu und sieh deine Sustained- und Burst-DPS gegen Rüstung und Gesundheit.",
+  "nav.all": "Alle Apps",
+  "lang.label": "Sprache",
+  "tagline": "Wisse, was dein Build wirklich kann.",
+  "promo": "Ein Schadensrechner für Tom Clancy's The Division 2. Gib die Werte von der Seite mit den Waffenwerten im Spiel ein, schalte deine Talente, Ausrüstungssets und Exotics dazu und sieh deine Sustained- und Burst-DPS gegen Rüstung und Gesundheit, in und außerhalb von Deckung.",
+  "badge.alt": "Laden im App Store",
+  "meta": "Kostenlos. Keine Werbung, kein Konto.<br>Erfordert iOS 18 oder neuer.",
+  "model.title": "So entsteht ein Treffer",
+  "model.wd": "Waffenschaden",
+  "model.wd.note": "Deine Waffenschaden-Boni werden addiert",
+  "model.twd": "Gesamtwaffenschaden",
+  "model.own": "Ein eigener Multiplikator",
+  "model.amp": "Verstärkter Schaden",
+  "model.crit": "Krit- und Kopfschussschaden",
+  "model.crit.note": "Bei einem kritischen Kopfschuss addiert",
+  "model.against": "Gegen",
+  "chip.armor": "Rüstung",
+  "chip.health": "Gesundheit",
+  "chip.cover": "In Deckung",
+  "chip.open": "Außerhalb von Deckung",
+  "model.cap": "Das Schadensmodell der Community, so wie DPS Calculator es verwendet.",
+  "results.label": "Die Ergebnisse",
+  "results.h2": "Jede Zahl erklärt",
+  "results.p": "DPS Calculator zeigt, was deine Waffe im Kampf leistet, und erklärt bei jeder Zahl, wie sie zustande kommt.",
+  "dps.h3": "Sustained- und Burst-DPS",
+  "dps.p": "Zwei Werte für den Schaden pro Sekunde deiner Waffe: Sustained-DPS und Burst-DPS.",
+  "hits.h3": "Körper, Kopf und Krit",
+  "hits.p": "Der Schaden eines Körpertreffers, eines Kopfschusses und eines kritischen Treffers.",
+  "targets.h3": "Rüstung und Gesundheit",
+  "targets.p": "Jeder Treffer gegen Rüstung und gegen Gesundheit, in Deckung und außerhalb von Deckung.",
+  "mixed.h3": "Gemischter Kampf",
+  "mixed.p": "Ein Durchschnitt für einen gemischten Kampf, der alles in einer Zahl zusammenführt.",
+  "mods.label": "Dein Build",
+  "mods.h2": "69 Talente, Ausrüstungssets und Exotics",
+  "mods.p1": "Übernimm die Werte von der Seite mit den Waffenwerten im Spiel und schalte dann die Modifikatoren deines Builds dazu. Die Daten entsprechen Jahr 8, Saison 3 „Red Horizon“.",
+  "mods.p2": "Die Berechnung folgt dem Schadensmodell der Community: Waffenschaden-Boni werden addiert, Gesamtwaffenschaden und verstärkter Schaden sind eigene Multiplikatoren, und Krit- und Kopfschussschaden werden zusammengezählt.",
+  "more.label": "Mehr",
+  "more.h2": "Eine Karte, die Quellen und ein Soundtrack",
+  "map.h3": "Karte",
+  "map.p": "Der Karten-Tab öffnet die Community-Kartenseite division2map.com direkt in der App.",
+  "sources.h3": "Quellen",
+  "sources.p": "Ein Info-Bildschirm listet die Quellen auf, auf denen die App beruht.",
+  "video.h3": "Video und Soundtrack",
+  "video.p": "Im Hintergrund läuft Gameplay-Video, dazu ein Soundtrack. Beides kannst du jederzeit ausschalten.",
+  "source.h3": "Open Source",
+  "source.p": "Der Quellcode liegt auf <a href='https://github.com/ChristianDeckert/Division2FanApp'>GitHub</a>.",
+  "fan.label": "Ein Fanprojekt",
+  "fan.p": "DPS Calculator ist ein Fanprojekt und steht in keiner Verbindung zu Ubisoft, Massive Entertainment oder Red Storm. Alle Marken gehören ihren jeweiligen Inhabern und werden nur zu Informationszwecken verwendet.",
+  "privacy.label": "Datenschutz",
+  "privacy.h2": "Kein Konto, keine Werbung, keine Analyse, kein Tracking",
+  "privacy.p": "DPS Calculator sammelt keine Daten. Deine Eingaben und Einstellungen bleiben auf deinem iPhone. Der Karten-Tab zeigt division2map.com, eine Website von Dritten mit eigener Datenschutzerklärung. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
+  "foot.support": "Support (EN)",
+  "foot.privacy": "Datenschutzerklärung (EN)"
+}
+</script>
+<script src="../i18n.js"></script>
+</body>
+</html>

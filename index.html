@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps by Christian Deckert</title>
-<meta name="description" content="Analog Clock, Avoid, CRT Retro Cam, Flashcards, My Music and Quick Gif: six apps for iPhone, iPad, Apple TV and Mac by Christian Deckert, plus Logo QR, a QR code generator, and open-source plugins for herdr. No accounts, no ads, no analytics.">
+<meta name="description" content="Analog Clock, Avoid, CRT Retro Cam, DPS Calculator, Flashcards, My Music and Quick Gif: seven apps for iPhone, iPad, Apple TV and Mac by Christian Deckert, plus Logo QR, a QR code generator, and open-source plugins for herdr. No accounts, no ads, no analytics.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F12" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apps by Christian Deckert">
-<meta property="og:description" content="Six apps for iPhone, iPad, Apple TV and Mac. No accounts, no ads, no analytics.">
+<meta property="og:description" content="Seven apps for iPhone, iPad, Apple TV and Mac. No accounts, no ads, no analytics.">
 <meta property="og:url" content="https://christiandeckert.github.io/AppStore/">
 <meta property="og:image" content="https://christiandeckert.github.io/AppStore/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -111,6 +111,7 @@ h1 .then { display: block; margin-top: .12em; font-size: .6em; letter-spacing: -
 .shelf .slot:nth-child(4) { left: 56%; top: 2%; --tilt: 9deg; --dur: 6s; --delay: -2.6s; }
 .shelf .slot:nth-child(5) { left: 74%; top: 32%; --tilt: -7deg; --dur: 6.8s; --delay: -4.9s; }
 .shelf .slot:nth-child(6) { left: 52%; top: 62%; --tilt: 4deg; --dur: 5.2s; --delay: -1.9s; width: clamp(60px, 9vw, 92px); }
+.shelf .slot:nth-child(7) { left: 20%; top: 62%; --tilt: -5deg; --dur: 5.9s; --delay: -3s; width: clamp(60px, 9vw, 92px); }
 .shelf .float { display: block; width: 100%; height: 100%; animation: bob var(--dur) ease-in-out var(--delay) infinite; }
 .shelf img {
   width: 100%; height: 100%; border-radius: 22.37%; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .55);
@@ -194,6 +195,11 @@ a.status:hover { filter: brightness(1.08); }
 .t-crt .art.tv::before { content: ""; position: absolute; left: 10px; top: 10px; width: 68px; height: 58px; border-radius: 12px; background: #171512; }
 .t-crt .art.tv::after { content: ""; position: absolute; left: 16px; top: 17px; width: 56px; height: 44px; border-radius: 7px; background: linear-gradient(180deg, #5EB544 0 16.6%, #F9B824 0 33.3%, #F28020 0 50%, #DD3A3C 0 66.6%, #91408F 0 83.3%, #0A96D4 0); opacity: .9; }
 
+/* DPS Calculator: the icon's orange ring on a dark readout */
+.t-dps { --t-bg: radial-gradient(100% 80% at 100% 0%, rgba(255, 106, 18, .24), transparent 60%), #111214; --t-ink: #F1F1EF; --t-muted: #A9ACB1; --t-chip: rgba(255, 106, 18, .16); --t-chip-ink: #FF8A45; --t-dot: #FF6A12; }
+.t-dps h2 { font-family: "DIN Condensed", "DIN Alternate", Bahnschrift, "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-size: 34px; }
+.t-dps .art { right: -48px; top: -48px; width: 184px; height: 184px; border-radius: 50%; border: 20px solid #FF6A12; box-shadow: 0 0 34px -6px rgba(255, 106, 18, .7); }
+
 /* Second tier: quieter cards on the page's own surface, so the app tiles stay the headline act */
 .tier2 .zone-title { font-size: clamp(26px, 3.6vw, 34px); }
 .tier2 .zone-title .count { background: var(--line); color: var(--ink); }
@@ -256,7 +262,7 @@ a.status:hover { filter: brightness(1.08); }
       <h1 data-i18n="h1">Welcome! <span class="then">Have a look around.</span></h1>
       <p class="lead" data-i18n="lead">Small apps, each with a look of its own, plus a few handy extras further down.</p>
       <nav class="jump" aria-label="On this page" data-i18n-aria="jump.label">
-        <a class="to-apps" href="#apps"><b>6</b><span data-i18n="jump.apps">Apps</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="to-apps" href="#apps"><b>7</b><span data-i18n="jump.apps">Apps</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <a class="to-more" href="#more"><b>3</b><span data-i18n="jump.more">More from me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </nav>
     </div>
@@ -267,12 +273,13 @@ a.status:hover { filter: brightness(1.08); }
       <a class="slot" href="CRTCam/" tabindex="-1"><span class="float"><img src="CRTCam/img/icon-192.webp" width="96" height="96" alt=""></span></a>
       <a class="slot" href="Avoid/" tabindex="-1"><span class="float"><img src="Avoid/img/icon-192.webp" width="96" height="96" alt=""></span></a>
       <a class="slot" href="QuickGif/" tabindex="-1"><span class="float"><img src="QuickGif/img/icon-192.webp" width="96" height="96" alt=""></span></a>
+      <a class="slot" href="DPSCalculator/" tabindex="-1"><span class="float"><img src="DPSCalculator/img/icon-192.webp" width="96" height="96" alt=""></span></a>
     </div>
   </header>
 
   <section class="zone" id="apps" aria-labelledby="apps-h">
     <div class="zone-head">
-      <h2 class="zone-title" id="apps-h">Apps <span class="count" aria-label="6 apps" data-i18n-aria="apps.count">6</span></h2>
+      <h2 class="zone-title" id="apps-h">Apps <span class="count" aria-label="7 apps" data-i18n-aria="apps.count">7</span></h2>
       <div class="zone-sub">
         <span data-i18n="apps.sub">For iPhone, iPad, Apple TV and Mac.</span>
         <ul class="promises" aria-label="In every app" data-i18n-aria="promises.label">
@@ -333,6 +340,18 @@ a.status:hover { filter: brightness(1.08); }
         <div class="row">
           <a class="status" href="https://apps.apple.com/app/id6840106987"><i></i><span data-i18n="status.live">On the App Store</span></a>
           <span class="docs"><a href="CRTCam/SUPPORT" hreflang="en" data-i18n="docs.support">Support</a> · <a href="CRTCam/PRIVACY" hreflang="en" data-i18n="docs.privacy">Privacy</a></span>
+        </div>
+      </li>
+
+      <li class="app t-dps">
+        <div class="art" aria-hidden="true"></div>
+        <img class="icon" src="DPSCalculator/img/icon-192.webp" width="72" height="72" alt="">
+        <h2><a class="go" href="DPSCalculator/">DPS Calculator</a></h2>
+        <p class="sub" data-i18n="tile.dps">A damage calculator for The Division 2: sustained and burst DPS against armor and health, with every number explained.</p>
+        <p class="plat">iPhone</p>
+        <div class="row">
+          <a class="status" href="https://apps.apple.com/app/id1456609348"><i></i><span data-i18n="status.live">On the App Store</span></a>
+          <span class="docs"><a href="DPSCalculator/SUPPORT" hreflang="en" data-i18n="docs.support">Support</a> · <a href="DPSCalculator/PRIVACY" hreflang="en" data-i18n="docs.privacy">Privacy</a></span>
         </div>
       </li>
 
@@ -423,14 +442,14 @@ a.status:hover { filter: brightness(1.08); }
 <script type="application/json" id="strings-de">
 {
   "title": "Apps von Christian Deckert",
-  "description": "Analog Clock, Avoid, CRT Retro Cam, Flashcards, My Music und Quick Gif: sechs Apps für iPhone, iPad, Apple TV und Mac von Christian Deckert, dazu Logo QR, ein QR-Code-Generator, und Open-Source-Plugins für herdr. Kein Konto, keine Werbung, keine Analyse.",
+  "description": "Analog Clock, Avoid, CRT Retro Cam, DPS Calculator, Flashcards, My Music und Quick Gif: sieben Apps für iPhone, iPad, Apple TV und Mac von Christian Deckert, dazu Logo QR, ein QR-Code-Generator, und Open-Source-Plugins für herdr. Kein Konto, keine Werbung, keine Analyse.",
   "lang.label": "Sprache",
   "h1": "Willkommen! <span class='then'>Schau dich gern um.</span>",
   "lead": "Kleine Apps, jede mit eigenem Look, und weiter unten ein paar praktische Extras.",
   "jump.label": "Auf dieser Seite",
   "jump.apps": "Apps",
   "jump.more": "Mehr von mir",
-  "apps.count": "6 Apps",
+  "apps.count": "7 Apps",
   "apps.sub": "Für iPhone, iPad, Apple TV und Mac.",
   "promises.label": "In jeder App",
   "promise.accounts": "Kein Konto",
@@ -443,6 +462,7 @@ a.status:hover { filter: brightness(1.08); }
   "tile.avoid": "Ein Tipp. Zwei Wände. Endlos Blöcke. Ein schnelles Synthwave-Arcade-Spiel ums Überleben.",
   "tile.crt": "Röhrenfernseher ohne Flimmern: Der Verschluss läuft synchron zur Bildwiederholrate, also keine dunklen Balken.",
   "plat.crt": "iPhone · Android-Beta",
+  "tile.dps": "Ein Schadensrechner für The Division 2: Sustained- und Burst-DPS gegen Rüstung und Gesundheit, und jede Zahl wird erklärt.",
   "status.live": "Im App Store",
   "status.soon": "Demnächst",
   "docs.support": "Support (EN)",
