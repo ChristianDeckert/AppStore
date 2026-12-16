@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps by Christian Deckert</title>
-<meta name="description" content="Analog Clock, Avoid, CRT Retro Cam, Flashcards, My Music and Quick Gif: six apps for iPhone, iPad, Apple TV and Mac by Christian Deckert, plus open-source plugins for herdr. No accounts, no ads, no analytics.">
+<meta name="description" content="Analog Clock, Avoid, CRT Retro Cam, Flashcards, My Music and Quick Gif: six apps for iPhone, iPad, Apple TV and Mac by Christian Deckert, plus Logo QR, a QR code generator, and open-source plugins for herdr. No accounts, no ads, no analytics.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F12" media="(prefers-color-scheme: dark)">
@@ -59,8 +59,7 @@ img { display: block; }
 
 html { scroll-behavior: smooth; }
 .page { max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter-r) 48px var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; }
-.page.tail { padding-top: 72px; }
-[id="apps"], [id="plugins"] { scroll-margin-top: 24px; }
+[id="apps"], [id="more"] { scroll-margin-top: 24px; }
 
 /* Each zone opens with its name, a count and a rule running to the edge. */
 .zone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -74,10 +73,9 @@ html { scroll-behavior: smooth; }
 .jump a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; text-decoration: none; font-weight: 650; font-size: 15px; }
 .jump a b { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; font-size: 13px; }
 .jump a svg { width: 14px; height: 14px; opacity: .7; }
-.jump .to-apps { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.jump a { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .jump .to-apps b { background: var(--ink); color: var(--bg); }
-.jump .to-plugins { background: #17151F; color: #ECEAF4; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
-.jump .to-plugins b { background: #C9B8FF; color: #17151F; }
+.jump .to-more b { background: var(--line); color: var(--ink); }
 
 /* Top row: name and the language switch */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: max(20px, env(safe-area-inset-top, 0px)); }
@@ -92,6 +90,7 @@ html { scroll-behavior: smooth; }
 .intro { display: grid; gap: 18px; }
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 h1 { font-size: clamp(40px, 6.6vw, 72px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
+h1 .then { display: block; margin-top: .12em; font-size: .6em; letter-spacing: -.03em; }
 .lead { font-size: clamp(18px, 2.1vw, 21px); color: var(--muted); max-width: 44ch; }
 .promises { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
 .promises li { font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
@@ -195,54 +194,37 @@ a.status:hover { filter: brightness(1.08); }
 .t-crt .art.tv::before { content: ""; position: absolute; left: 10px; top: 10px; width: 68px; height: 58px; border-radius: 12px; background: #171512; }
 .t-crt .art.tv::after { content: ""; position: absolute; left: 16px; top: 17px; width: 56px; height: 44px; border-radius: 7px; background: linear-gradient(180deg, #5EB544 0 16.6%, #F9B824 0 33.3%, #F28020 0 50%, #DD3A3C 0 66.6%, #91408F 0 83.3%, #0A96D4 0); opacity: .9; }
 
-/* Open-source plugins: a terminal desk, dark in both themes like the plugins themselves */
-.band {
-  color: #E9E8F0; padding: clamp(56px, 8vw, 96px) 0;
-  background:
-    radial-gradient(60% 50% at 100% 0%, rgba(164, 140, 224, .2), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, rgba(125, 211, 168, .08), transparent 70%),
-    #17151F;
-  border-block: 1px solid rgba(255, 255, 255, .08);
-}
-.oss { max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
-.oss .zone-title::after { background: rgba(255, 255, 255, .14); }
-.oss .zone-title .count { background: #C9B8FF; color: #17151F; }
-.oss .head { display: grid; gap: 12px; max-width: 64ch; }
-.oss .eyebrow { color: #A9A6B8; }
-.oss .head p { color: #B9B6C7; }
-.oss a { color: #C9B8FF; }
-.plugin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .08); }
-@media (min-width: 900px) {
-  .plugin { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 40px; }
-  .plugin.flip { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
-  .plugin.flip .shot { order: -1; }
-}
-.plugin .text, .plugin .col { display: grid; gap: 14px; align-content: start; }
-@media (min-width: 900px) {
-  .plugin.wide { grid-template-columns: minmax(0, 1fr); }
-  .plugin.wide .text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
-}
-.plugin h3 { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -.02em; display: grid; gap: 4px; }
-.plugin h3 code { font: 500 14px/1.2 ui-monospace, "SF Mono", Menlo, monospace; color: #9C98AE; letter-spacing: 0; }
-.plugin p { color: #C4C1D2; }
-.plugin ul { margin: 0; padding-left: 1.1em; display: grid; gap: 7px; color: #C4C1D2; }
-.plugin kbd { font: 600 12.5px/1 ui-monospace, "SF Mono", Menlo, monospace; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, .08); color: #F0EEF8; }
-.plugin .needs { font-size: 14px; color: #9C98AE; }
+/* Second tier: quieter cards on the page's own surface, so the app tiles stay the headline act */
+.tier2 .zone-title { font-size: clamp(26px, 3.6vw, 34px); }
+.tier2 .zone-title .count { background: var(--line); color: var(--ink); }
+.tier2-sub { color: var(--muted); max-width: 64ch; }
+.tier2-sub a { color: var(--accent); font-weight: 600; }
+.extras { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); list-style: none; padding: 0; }
+.extra { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 20px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line); scroll-margin-top: 24px; }
+.extra > :not(.thumb) { margin-inline: 8px; }
+/* The thumbnail repeats the card's main link for pointer and touch; keyboard users reach it through the buttons. */
+.thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; background: #0A0B0E; box-shadow: 0 0 0 1px var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 300ms cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .thumb:hover img { transform: scale(1.03); } }
+.thumb.left img { object-position: left top; }
+.extra .tag { align-self: flex-start; margin-top: 8px; padding: 6px 9px; border-radius: 999px; font: 700 11px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.extra h3 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
+.extra .desc { flex: 1; font-size: 15px; color: var(--muted); }
+.extra .needs { font-size: 13px; color: var(--muted); }
+.extra .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 12px; font-weight: 650; font-size: 14px; text-decoration: none; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.open { background: var(--ink); color: var(--bg); }
+.btn.open:hover { opacity: .88; }
+.btn.gh { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.gh:hover { background: var(--line); }
+/* The install line stays a dark terminal strip in both themes. */
 .install { display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; background: #0A0B0E; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
-.install code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 12px 14px; font: 500 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: #E9E8F0; }
+.install code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 10px 12px; font: 500 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: #E9E8F0; }
 .install code::before { content: "$ "; color: #7DD3A8; }
 .install button { flex: none; border: 0; border-left: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .05); color: #E9E8F0; font: 600 13px/1 var(--font); padding: 0 14px; cursor: pointer; }
 .install button:hover { background: rgba(255, 255, 255, .1); }
 .install button:focus-visible { outline: 3px solid #C9B8FF; outline-offset: -3px; }
-.plugin .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.gh { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #F2F1EE; color: #111217 !important; font-weight: 650; font-size: 14px; text-decoration: none; }
-.gh svg { width: 18px; height: 18px; }
-.plugin .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
-.plugin .tags li { font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace; padding: 5px 8px; border-radius: 7px; background: rgba(255, 255, 255, .06); color: #B9B6C7; }
-.plugin .shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -30px rgba(0, 0, 0, .9); }
-.plugin.flip .shot { justify-self: center; width: min(100%, 340px); position: relative; }
-.plugin.flip .shot img { max-height: 520px; object-fit: cover; object-position: top; }
-.plugin.flip .shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; border-radius: 0 0 14px 14px; background: linear-gradient(transparent, #17151F); pointer-events: none; }
 
 /* Contact and footer */
 .contact { display: grid; gap: 10px; padding: 30px; border-radius: 28px; background: var(--card); box-shadow: var(--shadow), 0 0 0 1px var(--line); }
@@ -271,11 +253,11 @@ a.status:hover { filter: brightness(1.08); }
 
   <header class="hero">
     <div class="intro">
-      <h1 data-i18n="h1">Apps for Apple devices, plugins for herdr.</h1>
-      <p class="lead" data-i18n="lead">Six small apps for iPhone, iPad, Apple TV and Mac, each with a look of its own, and two open-source plugins for the coding-agent app herdr.</p>
+      <h1 data-i18n="h1">Welcome! <span class="then">Have a look around.</span></h1>
+      <p class="lead" data-i18n="lead">Small apps, each with a look of its own, plus a few handy extras further down.</p>
       <nav class="jump" aria-label="On this page" data-i18n-aria="jump.label">
         <a class="to-apps" href="#apps"><b>6</b><span data-i18n="jump.apps">Apps</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="to-plugins" href="#plugins"><b>2</b><span data-i18n="jump.plugins">Plugins for herdr</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="to-more" href="#more"><b>3</b><span data-i18n="jump.more">More from me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </nav>
     </div>
     <div class="shelf" id="shelf" aria-hidden="true">
@@ -380,63 +362,52 @@ a.status:hover { filter: brightness(1.08); }
       </li>
     </ul>
   </section>
-</div>
 
-<section class="band" id="plugins" aria-labelledby="oss-h">
-  <div class="oss">
-    <div class="head">
-      <span class="eyebrow" data-i18n="oss.eyebrow">Open source</span>
-      <h2 class="zone-title" id="oss-h"><span data-i18n="oss.h2">Plugins for herdr</span> <span class="count" aria-label="2 plugins" data-i18n-aria="oss.count">2</span></h2>
-      <p data-i18n="oss.intro"><a href="https://herdr.dev">herdr</a> is a native app for running coding agents. These two plugins add panels to it. Both are written in zsh, so there is nothing to compile, and the source is on GitHub.</p>
+  <section class="zone tier2" id="more" aria-labelledby="more-h">
+    <div class="zone-head">
+      <h2 class="zone-title" id="more-h"><span data-i18n="more.h2">More from me</span> <span class="count" aria-label="3 extras" data-i18n-aria="more.count">3</span></h2>
+      <p class="tier2-sub" data-i18n="more.sub">Logo QR runs in your browser. The plugins add panels to <a href="https://herdr.dev">herdr</a>, a native app for running coding agents.</p>
     </div>
 
-    <article class="plugin wide">
-      <div class="text">
-        <div class="col">
-          <h3>Jira Light<code>herdr-jira-light</code></h3>
-          <p data-i18n="jira.p">A lightweight Jira pane. Its filters follow the working directory of the tab it sits in: each project gets its own boards and sprints, and switching tabs or directories switches the list.</p>
-          <ul>
-            <li data-i18n="jira.li1"><kbd>b</kbd> browses projects, boards, sprints and the backlog; <kbd>p</kbd> pins what you picked to a directory.</li>
-            <li data-i18n="jira.li2">Issue details with every field, the description rendered, and sub-tasks, links and comments you can follow.</li>
-            <li data-i18n="jira.li3"><kbd>t</kbd> moves an issue, <kbd>A</kbd> assigns it to you, <kbd>w</kbd> logs work. It changes Jira only when you ask.</li>
-            <li data-i18n="jira.li4">Works with Jira Server, Data Center and Jira Cloud.</li>
-          </ul>
+    <ul class="extras" aria-label="More from me" data-i18n-aria="more.h2">
+      <li class="extra">
+        <a class="thumb" href="https://christiandeckert.github.io/QRCodeGen/" tabindex="-1"><img src="tools/logo-qr.webp" width="1200" height="750" loading="lazy" decoding="async" data-i18n-alt="qr.alt" alt="Logo QR: a QR code with a red heart in its middle and the subtitle My Homepage, between the content and module settings."></a>
+        <span class="tag" data-i18n="tag.web">Web tool</span>
+        <h3>Logo QR</h3>
+        <p class="desc" data-i18n="qr.p">QR codes in your logo's colors: the modules under the logo take its color, and every design is test-scanned as you edit.</p>
+        <p class="needs" data-i18n="qr.needs">Free, no sign-up. Nothing you enter is uploaded.</p>
+        <div class="links">
+          <a class="btn open" href="https://christiandeckert.github.io/QRCodeGen/"><span data-i18n="open.qr">Open Logo QR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn gh" href="https://github.com/ChristianDeckert/QRCodeGen"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span data-i18n="gh">View on GitHub</span></a>
         </div>
-        <div class="col">
-          <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/ChristianDeckert/herdr-jira-light/main/install.sh | sh</code><button type="button" class="copy" data-i18n="copy">Copy</button></div>
-          <p class="needs" data-i18n="jira.needs">Needs herdr 0.9.4 or later, zsh, curl and jq on macOS or Linux. MIT license.</p>
-          <div class="links">
-            <a class="gh" href="https://github.com/ChristianDeckert/herdr-jira-light"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span data-i18n="gh">View on GitHub</span></a>
-            <ul class="tags" aria-label="Built with" data-i18n-aria="tags.label"><li>zsh</li><li>curl</li><li>jq</li></ul>
-          </div>
-        </div>
-      </div>
-      <div class="shot"><img src="plugins/jira-light.webp" width="1600" height="645" loading="lazy" decoding="async" data-i18n-alt="jira.alt" alt="Jira Light in herdr: a directory's active sprint with issues in progress, blocked, in review and done on the left, and an issue's details with dates, time tracking and its description on the right."></div>
-    </article>
+      </li>
 
-    <article class="plugin flip">
-      <div class="text">
-        <h3>Cheat sheet<code>herdr-cheatsheet</code></h3>
-        <p data-i18n="cheat.p">A clickable cheat-sheet panel. It docks on the right of your tabs, follows whatever you're working on, and puts the keys and commands you need one click away.</p>
-        <ul>
-          <li data-i18n="cheat.li1">Click a row to run it: just recipes, herdr actions, your own bindings, or jump to an agent.</li>
-          <li data-i18n="cheat.li2">The keys of the app running in the tab, from vim and lazygit to Claude Code and 18 more, sent with a click.</li>
-          <li data-i18n="cheat.li3">Fuzzy search for the project's files, opened in a new tab.</li>
-          <li data-i18n="cheat.li4">Ready-made commands for ffmpeg, compression, devtools and package managers, typed at your prompt.</li>
-        </ul>
+      <li class="extra" id="plugins">
+        <a class="thumb left" href="https://github.com/ChristianDeckert/herdr-jira-light" tabindex="-1"><img src="plugins/jira-light.webp" width="1600" height="645" loading="lazy" decoding="async" data-i18n-alt="jira.alt" alt="Jira Light in herdr: a directory's active sprint with issues in progress, blocked, in review and done on the left, and an issue's details with dates, time tracking and its description on the right."></a>
+        <span class="tag" data-i18n="tag.herdr">herdr plugin</span>
+        <h3>Jira Light</h3>
+        <p class="desc" data-i18n="jira.p">A lightweight Jira pane whose filters follow the tab's working directory, so each project gets its own boards and sprints.</p>
+        <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/ChristianDeckert/herdr-jira-light/main/install.sh | sh</code><button type="button" class="copy" data-i18n="copy">Copy</button></div>
+        <p class="needs" data-i18n="jira.needs">Needs herdr 0.9.4 or later, zsh, curl and jq on macOS or Linux. MIT license.</p>
+        <div class="links">
+          <a class="btn gh" href="https://github.com/ChristianDeckert/herdr-jira-light"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span data-i18n="gh">View on GitHub</span></a>
+        </div>
+      </li>
+
+      <li class="extra">
+        <a class="thumb" href="https://github.com/ChristianDeckert/herdr-cheatsheet" tabindex="-1"><img src="plugins/cheatsheet.webp" width="640" height="972" loading="lazy" decoding="async" data-i18n-alt="cheat.alt" alt="The cheat-sheet panel: the CHEATSHEET logo, a file search field, the agents with their status, and herdr's keys for tabs and panes."></a>
+        <span class="tag" data-i18n="tag.herdr">herdr plugin</span>
+        <h3>Cheat sheet</h3>
+        <p class="desc" data-i18n="cheat.p">A cheat-sheet panel that puts the keys and commands of whatever runs in the tab one click away.</p>
         <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/ChristianDeckert/herdr-cheatsheet/main/install.sh | sh</code><button type="button" class="copy" data-i18n="copy">Copy</button></div>
         <p class="needs" data-i18n="cheat.needs">Needs herdr 0.9.4 or later, zsh and jq on macOS or Linux; just, fzf and rg are optional. MIT license.</p>
         <div class="links">
-          <a class="gh" href="https://github.com/ChristianDeckert/herdr-cheatsheet"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span data-i18n="gh">View on GitHub</span></a>
-          <ul class="tags" aria-label="Built with" data-i18n-aria="tags.label"><li>zsh</li><li>jq</li><li>fzf</li></ul>
+          <a class="btn gh" href="https://github.com/ChristianDeckert/herdr-cheatsheet"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span data-i18n="gh">View on GitHub</span></a>
         </div>
-      </div>
-      <div class="shot"><img src="plugins/cheatsheet.webp" width="640" height="972" loading="lazy" decoding="async" data-i18n-alt="cheat.alt" alt="The cheat-sheet panel: the CHEATSHEET logo, a file search field, the agents with their status, and herdr's keys for tabs and panes."></div>
-    </article>
-  </div>
-</section>
+      </li>
+    </ul>
+  </section>
 
-<div class="page tail">
   <section class="contact" aria-labelledby="contact-h">
     <h2 id="contact-h" data-i18n="contact.h2">Questions, bugs or ideas?</h2>
     <p data-i18n="contact.p">Write to <a href="mailto:deckert.christian@icloud.com">deckert.christian@icloud.com</a>, or open an issue at <a href="https://github.com/ChristianDeckert/AppStore/issues">github.com/ChristianDeckert/AppStore</a> with your device and system version.</p>
@@ -452,13 +423,13 @@ a.status:hover { filter: brightness(1.08); }
 <script type="application/json" id="strings-de">
 {
   "title": "Apps von Christian Deckert",
-  "description": "Analog Clock, Avoid, CRT Retro Cam, Flashcards, My Music und Quick Gif: sechs Apps für iPhone, iPad, Apple TV und Mac von Christian Deckert, dazu Open-Source-Plugins für herdr. Kein Konto, keine Werbung, keine Analyse.",
+  "description": "Analog Clock, Avoid, CRT Retro Cam, Flashcards, My Music und Quick Gif: sechs Apps für iPhone, iPad, Apple TV und Mac von Christian Deckert, dazu Logo QR, ein QR-Code-Generator, und Open-Source-Plugins für herdr. Kein Konto, keine Werbung, keine Analyse.",
   "lang.label": "Sprache",
-  "h1": "Apps für Apple-Geräte, Plugins für herdr.",
-  "lead": "Sechs kleine Apps für iPhone, iPad, Apple TV und Mac, jede mit eigenem Look, dazu zwei Open-Source-Plugins für herdr, die App für Coding-Agents.",
+  "h1": "Willkommen! <span class='then'>Schau dich gern um.</span>",
+  "lead": "Kleine Apps, jede mit eigenem Look, und weiter unten ein paar praktische Extras.",
   "jump.label": "Auf dieser Seite",
   "jump.apps": "Apps",
-  "jump.plugins": "Plugins für herdr",
+  "jump.more": "Mehr von mir",
   "apps.count": "6 Apps",
   "apps.sub": "Für iPhone, iPad, Apple TV und Mac.",
   "promises.label": "In jeder App",
@@ -476,27 +447,23 @@ a.status:hover { filter: brightness(1.08); }
   "status.soon": "Demnächst",
   "docs.support": "Support (EN)",
   "docs.privacy": "Datenschutz (EN)",
-  "oss.eyebrow": "Open Source",
-  "oss.h2": "Plugins für herdr",
-  "oss.count": "2 Plugins",
-  "oss.intro": "<a href='https://herdr.dev'>herdr</a> ist eine native App, in der Coding-Agents laufen. Diese zwei Plugins fügen ihr Panels hinzu. Beide sind in zsh geschrieben, es gibt also nichts zu kompilieren, und der Quellcode liegt auf GitHub.",
-  "jira.p": "Ein schlanker Jira-Bereich. Seine Filter folgen dem Arbeitsverzeichnis des Tabs, in dem er sitzt: Jedes Projekt bekommt eigene Boards und Sprints, und mit dem Tab oder Verzeichnis wechselt auch die Liste.",
-  "jira.li1": "<kbd>b</kbd> durchsucht Projekte, Boards, Sprints und das Backlog; <kbd>p</kbd> heftet die Auswahl an ein Verzeichnis.",
-  "jira.li2": "Vorgänge mit jedem Feld, gerenderter Beschreibung sowie Unteraufgaben, Links und Kommentaren, denen du folgen kannst.",
-  "jira.li3": "<kbd>t</kbd> verschiebt einen Vorgang, <kbd>A</kbd> weist ihn dir zu, <kbd>w</kbd> bucht Arbeitszeit. Jira ändert sich nur, wenn du es willst.",
-  "jira.li4": "Funktioniert mit Jira Server, Data Center und Jira Cloud.",
+  "more.h2": "Mehr von mir",
+  "more.count": "3 Extras",
+  "more.sub": "Logo QR läuft im Browser. Die Plugins fügen <a href='https://herdr.dev'>herdr</a> Panels hinzu, einer nativen App, in der Coding-Agents laufen.",
+  "tag.web": "Web-Tool",
+  "tag.herdr": "Plugin für herdr",
+  "qr.p": "QR-Codes in den Farben deines Logos: Die Punkte unter dem Logo nehmen seine Farbe an, und jeder Entwurf wird schon beim Bearbeiten testweise gescannt.",
+  "qr.alt": "Logo QR: ein QR-Code mit einem roten Herz in der Mitte und der Unterschrift My Homepage, zwischen den Einstellungen für Inhalt und Module.",
+  "qr.needs": "Kostenlos, ohne Anmeldung. Nichts, was du eingibst, wird hochgeladen.",
+  "open.qr": "Logo QR öffnen (EN)",
+  "jira.p": "Ein schlanker Jira-Bereich, dessen Filter dem Arbeitsverzeichnis des Tabs folgen: Jedes Projekt bekommt eigene Boards und Sprints.",
   "copy": "Kopieren",
   "copied": "Kopiert",
   "copy.selected": "Markiert, jetzt kopieren",
   "jira.needs": "Braucht herdr 0.9.4 oder neuer, zsh, curl und jq unter macOS oder Linux. MIT-Lizenz.",
   "gh": "Auf GitHub ansehen",
-  "tags.label": "Gebaut mit",
   "jira.alt": "Jira Light in herdr: links der aktive Sprint eines Verzeichnisses mit Vorgängen in Arbeit, blockiert, im Review und erledigt, rechts die Details eines Vorgangs mit Daten, Zeiterfassung und Beschreibung.",
-  "cheat.p": "Ein klickbarer Spickzettel als Seitenleiste. Er dockt rechts an deine Tabs an, folgt dem, woran du gerade arbeitest, und hält die Tasten und Befehle, die du brauchst, einen Klick entfernt bereit.",
-  "cheat.li1": "Ein Klick führt eine Zeile aus: just-Rezepte, herdr-Aktionen, deine eigenen Tastenbelegungen, oder er springt zu einem Agent.",
-  "cheat.li2": "Die Tasten der App, die im Tab läuft, von vim und lazygit bis Claude Code und 18 weiteren, per Klick gesendet.",
-  "cheat.li3": "Fuzzy-Suche in den Dateien des Projekts, geöffnet in einem neuen Tab.",
-  "cheat.li4": "Fertige Befehle für ffmpeg, Komprimierung, Entwicklerwerkzeuge und Paketmanager, direkt an deinen Prompt getippt.",
+  "cheat.p": "Ein Spickzettel als Seitenleiste, der die Tasten und Befehle dessen, was im Tab läuft, einen Klick entfernt bereithält.",
   "cheat.needs": "Braucht herdr 0.9.4 oder neuer, zsh und jq unter macOS oder Linux; just, fzf und rg sind optional. MIT-Lizenz.",
   "cheat.alt": "Der Spickzettel: das CHEATSHEET-Logo, ein Suchfeld für Dateien, die Agents mit ihrem Status und die herdr-Tasten für Tabs und Bereiche.",
   "contact.h2": "Fragen, Fehler oder Ideen?",
