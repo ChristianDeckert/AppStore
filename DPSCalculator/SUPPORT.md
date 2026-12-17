@@ -1,17 +1,21 @@
 # DPS Calculator — Support
 
-DPS Calculator is a damage calculator for Tom Clancy's The Division 2. Enter the values from the
-in-game Weapon Stats page, switch on your talents, gear sets and exotics, and see what your weapon
-really does against armor and health. This page covers how the app works, common questions, and
-how to reach us.
+DPS Calculator is a damage calculator for Tom Clancy's The Division 2. Scan or enter the values
+from the in-game Weapon Stats page, switch on your talents, gear sets and exotics, and see what
+your weapon really does against armor and health. This page covers how the app works, common
+questions, and how to reach us.
 
 ## Getting started
 
-- Open the **Weapon Stats** page of your weapon in the game and enter its values in the
-  calculator.
-- Switch on the **talents**, **gear sets** and **exotics** you use. DPS Calculator knows 69 of these
-  modifiers, with data as of Year 8 Season 3 "Red Horizon".
-- DPS Calculator remembers your inputs and modifiers for the next time you open it.
+- Open the **Weapon Stats** page of your weapon in the game, outside of combat. Enter its values
+  in the calculator, or tap **Scan stats** and point the camera at the page or pick a screenshot
+  of it. You check every value the scan found before it is applied.
+- Tap **Gun** to pick your weapon from 292 guns; that fills in rate of fire, magazine size and
+  reload time.
+- Switch on the **talents**, **gear sets** and **exotics** you use. DPS Calculator knows 70 of these
+  modifiers, with data as of Year 8 Season 3 "Red Horizon". Like in the game, each gear slot holds
+  one talent.
+- DPS Calculator remembers your builds for the next time you open it.
 
 ## The results
 
@@ -19,7 +23,32 @@ how to reach us.
 - The damage of **body, head and crit hits**, against **armor** and against **health**, **in and
   out of cover**.
 - A **mixed fight** average.
+- **Damage per full magazine** and the time to empty it, with your **accuracy** taken into
+  account.
+- **DPS over time**: how stacking talents build up and where each reload dips, over 15, 30 or 60
+  seconds.
 - For each number, the app explains how it is built.
+
+## Builds
+
+- DPS Calculator keeps **four build slots**, A to D. Tap a slot to switch to it; the menu next to
+  the slots renames, duplicates, resets or shares a build.
+- **Compare** shows all your builds side by side against the selected target.
+- **Share** a build as a link. Opening the link in DPS Calculator imports the build into a slot
+  you choose.
+- **Import** a link from djtickle's DPS & Build Calculator: choose **Import build** in the menu,
+  paste the link, check the values, and pick the slot. Values the app can't take over are listed.
+
+## Overdrive events
+
+Choose the running overdrive event — Redline, Deadeye or Vanguard — in the Modifiers sheet. Its
+bonuses are added on top of your stats, so enter your stats without them.
+
+## iPhone Duo
+
+On the inner display in landscape, the results sit beside the inputs, split at the fold. Closed,
+or upright on the inner display, the app shows one column, with the buttons in the side bar where
+the system places them.
 
 ## The damage model
 
@@ -50,6 +79,9 @@ soundtrack and the background video on and off; DPS Calculator remembers your ch
   page and switched on the same talents, gear sets and exotics you use in the game. The modifier
   data is as of Year 8 Season 3 "Red Horizon"; a later game update can change values. If you find
   a value that is wrong, please open an issue (see Contact).
+- **The scan doesn't find my values.** Open the Weapon Stats page outside of combat and hold the
+  camera steady, or use a sharp screenshot. If the camera is not offered, allow camera access for
+  DPS Calculator in the Settings app.
 - **The map does not load.** Check your internet connection. The map is a third-party website,
   so it may also be unavailable for a while.
 - **My inputs are gone after reinstalling.** Your inputs and settings are stored only on your
@@ -68,8 +100,8 @@ The source code is on GitHub: https://github.com/ChristianDeckert/Division2FanAp
 ## Privacy
 
 DPS Calculator has no account, no analytics, no advertising and no tracking, and it collects no
-data. The Map tab shows the third-party website division2map.com. Full details:
-[Privacy policy](PRIVACY.md).
+data. The stats scan reads the camera or a screenshot on your device and keeps no image. The Map
+tab shows the third-party website division2map.com. Full details: [Privacy policy](PRIVACY.md).
 
 ## Requirements
 
