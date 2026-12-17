@@ -11,7 +11,9 @@ device. The stats scan reads the camera or a screenshot on your device and keeps
 Android, the stats scan uses Google's ML Kit, which sends Google technical usage metrics about
 itself — never your pictures or the recognised text (see "Google ML Kit on Android"). The Map tab
 shows a third-party website, division2map.com, which has its own privacy policy. There are no ads,
-no analytics of our own, no accounts and no tracking.
+no analytics of our own, no accounts and no tracking. The one place that asks for personal data is
+this website's form for the Android beta test: your e-mail address, for the invitation (see
+"Android beta test applications").
 
 ## Data on your device
 
@@ -81,10 +83,29 @@ inputs, your settings or any identifier.
 Other links in the app, such as the sources on the info screen, open in Safari on iPhone and in
 your default browser on Android. DPS Calculator itself does not connect to them.
 
+## Android beta test applications
+
+Before DPS Calculator can be published on Google Play, Google requires a closed test with testers.
+The form in the beta section of this website collects them. It is part of the website, not of the
+app.
+
+- **What is sent:** the e-mail address of your Google account, your phone model if you enter it,
+  your agreement, and the language of the page.
+- **How:** the form goes to FormSubmit (formsubmit.co), a service that passes it on to the developer
+  by e-mail. FormSubmit keeps submissions for 30 days. Its privacy policy applies:
+  https://formsubmit.co/privacy.pdf
+- **What for:** only to add your address to the closed test in Google Play and to write to you
+  about the test. It is not passed on to anyone else and not used for anything else.
+- **How long:** your application is deleted when the test ends, or earlier if you ask. Google Play
+  handles your part in the test under Google's privacy policy: https://policies.google.com/privacy
+- **Your rights:** you can ask what is stored about you, have it corrected or deleted, and withdraw
+  your agreement at any time, by e-mail to deckert.christian@icloud.com.
+
 ## Data collection
 
-We collect nothing. DPS Calculator has no account, no sign-in, no analytics, no crash reporting of
-its own, no advertising and no tracking, and it does not share data with data brokers.
+The app collects nothing for us. DPS Calculator has no account, no sign-in, no analytics, no crash
+reporting of its own, no advertising and no tracking, and it does not share data with data brokers.
+The beta test form on this website is described above.
 
 - **iPhone:** the app does not send any data. Its App Store privacy declaration is "Data Not
   Collected".
@@ -95,7 +116,8 @@ its own, no advertising and no tracking, and it does not share data with data br
 ## Children
 
 DPS Calculator collects nothing from anyone, of any age; on Android, ML Kit's technical metrics go
-to Google as described above. The Map tab shows a third-party website, as described above.
+to Google as described above. The Map tab shows a third-party website, as described above. The
+beta test form is meant for adults; please don't apply if you are under 16.
 
 ## Changes
 
@@ -104,4 +126,5 @@ If this policy ever changes, the updated version will be published at this addre
 
 ## Contact
 
-Questions about this policy: open an issue at https://github.com/ChristianDeckert/AppStore/issues.
+Questions about this policy: open an issue at https://github.com/ChristianDeckert/AppStore/issues,
+or write to deckert.christian@icloud.com.

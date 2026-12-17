@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0E0F11">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DPS Calculator">
-<meta property="og:description" content="A damage calculator for The Division 2: sustained and burst DPS against armor and health, in and out of cover, with every number explained. Free for iPhone.">
+<meta property="og:description" content="A damage calculator for The Division 2: sustained and burst DPS against armor and health, in and out of cover, with every number explained. Free for iPhone; Android in beta.">
 <meta property="og:url" content="https://christiandeckert.github.io/AppStore/DPSCalculator/">
 <meta property="og:image" content="https://christiandeckert.github.io/AppStore/DPSCalculator/img/icon.png">
 <meta name="twitter:card" content="summary">
@@ -87,6 +87,11 @@ h1 span { color: var(--orange); }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
 .store img { height: 48px; width: auto; }
 .meta { font-size: 14px; color: var(--muted); }
+.beta-key { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 14px; border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), inset 3px 0 0 var(--orange); }
+.beta-key:hover { box-shadow: inset 0 0 0 1px var(--orange), inset 3px 0 0 var(--orange); }
+.beta-key svg { width: 24px; height: 24px; flex: none; color: var(--orange); }
+.beta-key span { display: grid; font: 700 17px/1.05 var(--font-din); letter-spacing: .06em; text-transform: uppercase; }
+.beta-key small { font: 600 11px/1.3 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
 /* The damage model, drawn as a HUD panel inside the icon's ring */
 .model { position: relative; display: grid; gap: 14px; justify-self: center; width: min(100%, 470px); padding: 26px 0; isolation: isolate; }
@@ -140,6 +145,29 @@ h1 span { color: var(--orange); }
 .duo-shots .open img { width: min(100%, 680px); }
 .duo-shots figcaption { max-width: 40ch; font-size: 14px; color: var(--muted); text-align: center; }
 
+/* Android beta test */
+.beta { scroll-margin-top: 72px; }
+.beta .cards { grid-template-columns: minmax(0, 640px); }
+.beta .card { gap: 14px; padding: 24px; }
+.beta .k { font: 700 14px/1 var(--font-din); letter-spacing: .16em; text-transform: uppercase; color: var(--orange-text); }
+.beta ol { padding-left: 1.2em; display: grid; gap: 8px; color: var(--muted); }
+.beta .note { font-size: 14px; color: var(--muted); }
+/* The beta application: posted to FormSubmit, which mails it on and comes back with ?beta=sent. */
+.apply { display: grid; gap: 14px; margin-top: 4px; }
+.apply label { display: grid; gap: 6px; }
+.apply label:not(.consent) > span { font: 700 14px/1 var(--font-din); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.apply input[type="email"], .apply input[type="text"] { width: 100%; padding: 12px 14px; border: 0; border-radius: 4px; font: 400 16px/1.3 var(--font); color: var(--ink); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.apply input:focus-visible, .apply button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.apply .hint { margin-top: -6px; font-size: 13px; color: var(--muted); }
+.apply .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.apply .consent input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--orange); }
+.apply .honey { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.apply button { justify-self: start; padding: 14px 22px 12px; border: 0; border-radius: 4px; cursor: pointer; font: 700 18px/1 var(--font-din); letter-spacing: .1em; text-transform: uppercase; color: var(--bg); background: var(--orange); }
+.apply button:hover { background: #FF7D30; }
+.thanks { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 4px; font-size: 15px; background: rgba(255, 106, 18, .12); box-shadow: inset 0 0 0 1px rgba(255, 106, 18, .45); }
+.thanks[hidden] { display: none; }
+.thanks .led { width: 9px; height: 9px; margin-top: 7px; border-radius: 50%; flex: none; background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+
 /* Fan project, privacy and footer */
 .fan, .privacy { display: grid; gap: 10px; padding: 28px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
 .fan { background: var(--panel); }
@@ -169,14 +197,15 @@ h1 span { color: var(--orange); }
     <div class="intro">
       <div class="app-id">
         <img class="app-icon" src="img/icon.png" width="88" height="88" alt="">
-        <span class="platforms">iPhone</span>
+        <span class="platforms" data-i18n="hero.platforms">iPhone · Android beta</span>
       </div>
       <h1><span>DPS</span> Calculator</h1>
       <p class="tagline" data-i18n="tagline">Know what your build really does.</p>
       <p class="promo" data-i18n="promo">A damage calculator for Tom Clancy's The Division 2. Scan or enter the values from the in-game Weapon Stats page, switch on your talents, gear sets and exotics, and see your sustained and burst DPS against armor and health, in and out of cover.</p>
       <div class="cta">
         <a class="store" href="https://apps.apple.com/app/id1456609348"><img src="../badges/app-store.svg" width="144" height="48" data-i18n-alt="badge.alt" alt="Download on the App Store"></a>
-        <span class="meta" data-i18n="meta">Free. No ads, no account.<br>Requires iOS 18 or later.</span>
+        <a class="beta-key" href="#beta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 12l2.2 2.2L15.5 10M10.5 18.5h3"/></svg><span data-i18n="key.beta">Android beta test<small>Apply now</small></span></a>
+        <span class="meta" data-i18n="meta">Free. No ads, no account.<br>iOS 18 or later; the Android beta needs Android 8.0 or later.</span>
       </div>
     </div>
 
@@ -254,7 +283,7 @@ h1 span { color: var(--orange); }
       </article>
       <article class="card">
         <h3 data-i18n="lang.h3">English and German</h3>
-        <p data-i18n="lang.p">Type numbers exactly as the game shows them, with a decimal point or comma. Your builds are saved on your iPhone.</p>
+        <p data-i18n="lang.p">Type numbers exactly as the game shows them, with a decimal point or comma. Your builds are saved on your phone.</p>
       </article>
     </div>
   </section>
@@ -307,9 +336,44 @@ h1 span { color: var(--orange); }
       </article>
       <article class="card">
         <h3 data-i18n="source.h3">Open source</h3>
-        <p data-i18n="source.p">The source code is on <a href="https://github.com/ChristianDeckert/Division2FanApp">GitHub</a>.</p>
+        <p data-i18n="source.p">The source code is on GitHub: the <a href="https://github.com/ChristianDeckert/Division2FanApp">iPhone app</a> and the <a href="https://github.com/ChristianDeckert/Division2FanAppFlutter">Android app</a>.</p>
       </article>
     </div>
+  </section>
+
+  <section class="section beta" id="beta" aria-labelledby="beta-h">
+    <div class="section-head">
+      <span class="label" data-i18n="beta.label">Try it early</span>
+      <h2 id="beta-h" data-i18n="beta.h2">Beta test on Android</h2>
+      <p data-i18n="beta.p">DPS Calculator is on the App Store for iPhone. Before it can come to Google Play, it needs testers: join the closed beta test and tell us how it handles your builds.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="k" data-i18n="beta.k">Android · Closed test</span>
+        <h3 data-i18n="beta.h3">Apply for the beta test</h3>
+        <p data-i18n="beta.why">Google asks for a closed test before an app goes public: at least 12 testers who keep it installed for 14 days. You can be one of them.</p>
+        <ol>
+          <li data-i18n="beta.li1">Apply below with the e-mail address of the Google account on your Android phone.</li>
+          <li data-i18n="beta.li2">You get an e-mail with a link to the test. Accept it, then install DPS Calculator from Google Play.</li>
+          <li data-i18n="beta.li3">Keep the app installed for at least 14 days and use it now and then. Updates come through Google Play.</li>
+        </ol>
+        <p class="thanks" id="beta-thanks" hidden><span class="led" aria-hidden="true"></span><span data-i18n="beta.thanks">Thanks, your application is on its way. The invitation to the test comes by e-mail.</span></p>
+        <form class="apply" action="https://formsubmit.co/deckert.christian@icloud.com" method="POST">
+          <input type="hidden" name="_subject" value="DPS Calculator: Android beta test application">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://christiandeckert.github.io/AppStore/DPSCalculator/?beta=sent#beta">
+          <input type="hidden" name="language" id="beta-language" value="en">
+          <label class="honey" aria-hidden="true">Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label><span data-i18n="beta.email">Google account e-mail</span><input type="email" name="email" required autocomplete="email"></label>
+          <p class="hint" data-i18n="beta.emailHint">The address your Android phone uses for Google Play; the invitation only works for that account.</p>
+          <label><span data-i18n="beta.phone">Phone model (optional)</span><input type="text" name="phone" maxlength="80"></label>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span data-i18n="beta.consent">I agree that my e-mail address goes to the developer through FormSubmit and is used only for the beta test. <a href="PRIVACY#android-beta-test-applications" hreflang="en">Privacy policy</a></span></label>
+          <button type="submit" data-i18n="beta.submit">Apply for the beta test</button>
+        </form>
+        <p class="note" data-i18n="beta.note">Requires Android 8.0 or later, on a phone, tablet or foldable. English and German.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="beta.bug">Found a bug? Open an issue at <a href="https://github.com/ChristianDeckert/AppStore/issues">github.com/ChristianDeckert/AppStore/issues</a> with your phone model and Android version.</p>
   </section>
 
   <section class="fan" aria-labelledby="fan-h">
@@ -319,8 +383,8 @@ h1 span { color: var(--orange); }
 
   <section class="privacy" aria-labelledby="privacy-h">
     <span class="label" data-i18n="privacy.label">Privacy</span>
-    <h2 id="privacy-h" data-i18n="privacy.h2">No account, no ads, no analytics, no tracking</h2>
-    <p data-i18n="privacy.p">DPS Calculator collects no data. Your inputs, builds and settings stay on your iPhone, and the stats scan reads the camera or a screenshot on your iPhone without storing or sending the image. The Map tab shows division2map.com, a third-party website with its own privacy policy. <a href="PRIVACY" hreflang="en">Read the privacy policy</a>.</p>
+    <h2 id="privacy-h" data-i18n="privacy.h2">No account, no ads, no tracking</h2>
+    <p data-i18n="privacy.p">DPS Calculator collects no data for us. Your inputs, builds and settings stay on your phone, and the stats scan reads the camera or a screenshot on your phone without storing or sending the image. On Android, the text recognition library, Google ML Kit, sends Google technical usage metrics, never your pictures. The Map tab shows division2map.com, a third-party website with its own privacy policy. The beta form on this page sends your e-mail address to the developer, only for the test. <a href="PRIVACY" hreflang="en">Read the privacy policy</a>.</p>
   </section>
 
   <footer class="foot">
@@ -339,7 +403,7 @@ h1 span { color: var(--orange); }
   "tagline": "Wisse, was dein Build wirklich kann.",
   "promo": "Ein Schadensrechner für Tom Clancy's The Division 2. Scanne oder gib die Werte von der Seite mit den Waffenwerten im Spiel ein, schalte deine Talente, Ausrüstungssets und Exotics dazu und sieh deine Sustained- und Burst-DPS gegen Rüstung und Gesundheit, in und außerhalb von Deckung.",
   "badge.alt": "Laden im App Store",
-  "meta": "Kostenlos. Keine Werbung, kein Konto.<br>Erfordert iOS 18 oder neuer.",
+  "meta": "Kostenlos. Keine Werbung, kein Konto.<br>iOS 18 oder neuer; die Android-Beta braucht Android 8.0 oder neuer.",
   "model.title": "So entsteht ein Treffer",
   "model.wd": "Waffenschaden",
   "model.wd.note": "Deine Waffenschaden-Boni werden addiert",
@@ -378,7 +442,7 @@ h1 span { color: var(--orange); }
   "events.h3": "Trefferquote und Events",
   "events.p": "Trefferquote, Schaden pro volles Magazin und die Overdrive-Events Redline, Deadeye und Vanguard.",
   "lang.h3": "Englisch und Deutsch",
-  "lang.p": "Gib Zahlen genau so ein, wie das Spiel sie zeigt, mit Dezimalpunkt oder Komma. Deine Builds werden auf deinem iPhone gespeichert.",
+  "lang.p": "Gib Zahlen genau so ein, wie das Spiel sie zeigt, mit Dezimalpunkt oder Komma. Deine Builds werden auf deinem Telefon gespeichert.",
   "mods.label": "Dein Build",
   "mods.h2": "70 Talente, Ausrüstungssets und Exotics",
   "mods.p1": "Übernimm oder scanne die Werte von der Seite mit den Waffenwerten im Spiel und schalte dann die Modifikatoren deines Builds dazu. Wie im Spiel trägt jeder Ausrüstungsplatz ein Talent. Die Daten entsprechen Jahr 8, Saison 3 „Red Horizon“.",
@@ -399,16 +463,46 @@ h1 span { color: var(--orange); }
   "video.h3": "Video und Soundtrack",
   "video.p": "Im Hintergrund läuft Gameplay-Video, dazu ein Soundtrack. Beides kannst du jederzeit ausschalten.",
   "source.h3": "Open Source",
-  "source.p": "Der Quellcode liegt auf <a href='https://github.com/ChristianDeckert/Division2FanApp'>GitHub</a>.",
+  "source.p": "Der Quellcode liegt auf GitHub: die <a href='https://github.com/ChristianDeckert/Division2FanApp'>iPhone-App</a> und die <a href='https://github.com/ChristianDeckert/Division2FanAppFlutter'>Android-App</a>.",
+  "hero.platforms": "iPhone · Android-Beta",
+  "key.beta": "Android-Betatest<small>Jetzt bewerben</small>",
+  "beta.label": "Früher ausprobieren",
+  "beta.h2": "Betatest auf Android",
+  "beta.p": "Fürs iPhone ist DPS Calculator im App Store. Bevor die App zu Google Play kommt, braucht sie Tester: Mach beim geschlossenen Betatest mit und erzähl uns, wie sie mit deinen Builds zurechtkommt.",
+  "beta.k": "Android · Geschlossener Test",
+  "beta.h3": "Für den Betatest bewerben",
+  "beta.why": "Google verlangt einen geschlossenen Test, bevor eine App öffentlich wird: mindestens 12 Tester, die sie 14 Tage lang installiert lassen. Du kannst einer davon sein.",
+  "beta.li1": "Bewirb dich unten mit der E-Mail-Adresse des Google-Kontos auf deinem Android-Telefon.",
+  "beta.li2": "Du bekommst eine E-Mail mit einem Link zum Test. Nimm ihn an und installiere DPS Calculator dann aus Google Play.",
+  "beta.li3": "Lass die App mindestens 14 Tage installiert und nutze sie ab und zu. Updates kommen über Google Play.",
+  "beta.thanks": "Danke, deine Bewerbung ist unterwegs. Die Einladung zum Test kommt per E-Mail.",
+  "beta.email": "E-Mail deines Google-Kontos",
+  "beta.emailHint": "Die Adresse, mit der dein Android-Telefon Google Play nutzt; die Einladung gilt nur für dieses Konto.",
+  "beta.phone": "Telefonmodell (optional)",
+  "beta.consent": "Ich bin einverstanden, dass meine E-Mail-Adresse über FormSubmit an den Entwickler geht und nur für den Betatest genutzt wird. <a href='PRIVACY#android-beta-test-applications' hreflang='en'>Datenschutzerklärung (EN)</a>",
+  "beta.submit": "Für den Betatest bewerben",
+  "beta.note": "Erfordert Android 8.0 oder neuer, auf einem Telefon, Tablet oder Foldable. Englisch und Deutsch.",
+  "beta.bug": "Einen Fehler gefunden? Eröffne ein Issue auf <a href='https://github.com/ChristianDeckert/AppStore/issues'>github.com/ChristianDeckert/AppStore/issues</a>, mit deinem Telefonmodell und deiner Android-Version.",
   "fan.label": "Ein Fanprojekt",
   "fan.p": "DPS Calculator ist ein Fanprojekt und steht in keiner Verbindung zu Ubisoft, Massive Entertainment oder Red Storm. Alle Marken gehören ihren jeweiligen Inhabern und werden nur zu Informationszwecken verwendet.",
   "privacy.label": "Datenschutz",
-  "privacy.h2": "Kein Konto, keine Werbung, keine Analyse, kein Tracking",
-  "privacy.p": "DPS Calculator sammelt keine Daten. Deine Eingaben, Builds und Einstellungen bleiben auf deinem iPhone, und der Werte-Scan liest Kamera oder Screenshot auf deinem iPhone aus, ohne das Bild zu speichern oder zu senden. Der Karten-Tab zeigt division2map.com, eine Website von Dritten mit eigener Datenschutzerklärung. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
+  "privacy.h2": "Kein Konto, keine Werbung, kein Tracking",
+  "privacy.p": "DPS Calculator sammelt keine Daten für uns. Deine Eingaben, Builds und Einstellungen bleiben auf deinem Telefon, und der Werte-Scan liest Kamera oder Screenshot auf deinem Telefon aus, ohne das Bild zu speichern oder zu senden. Auf Android sendet die Texterkennung, Google ML Kit, technische Nutzungsdaten an Google, nie deine Bilder. Der Karten-Tab zeigt division2map.com, eine Website von Dritten mit eigener Datenschutzerklärung. Das Beta-Formular auf dieser Seite schickt deine E-Mail-Adresse an den Entwickler, nur für den Test. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
   "foot.support": "Support (EN)",
   "foot.privacy": "Datenschutzerklärung (EN)"
 }
 </script>
 <script src="../i18n.js"></script>
+<script>
+(() => {
+  'use strict';
+  // The beta application tells which language to answer in, and FormSubmit comes back with
+  // ?beta=sent once it has passed it on.
+  document.getElementById('beta-language').value = document.documentElement.lang || 'en';
+  if (new URLSearchParams(location.search).get('beta') === 'sent') {
+    document.getElementById('beta-thanks').hidden = false;
+  }
+})();
+</script>
 </body>
 </html>

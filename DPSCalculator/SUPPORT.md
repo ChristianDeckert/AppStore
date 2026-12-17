@@ -117,6 +117,10 @@ DPS Calculator is free and runs on iPhone with iOS 18 or later, and on Android p
 foldables with Android 8.0 or later. It is available in English and German. Builds and share links
 work on both.
 
+The Android version is in a closed beta test before it comes to Google Play. Apply on the
+[DPS Calculator page](https://christiandeckert.github.io/AppStore/DPSCalculator/#beta) with the
+e-mail address of the Google account on your Android phone.
+
 ## Contact
 
 Found a bug, or something on this page did not answer your question? Open an issue at
