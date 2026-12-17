@@ -119,6 +119,7 @@ h1 span { color: var(--orange); }
 
 /* Cards */
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.cards.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .card { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 6px; background: linear-gradient(180deg, var(--panel), var(--bg)); box-shadow: 0 0 0 1px var(--line); }
 .card::before { content: ""; position: absolute; left: -1px; top: -1px; width: 14px; height: 14px; border: 0 solid var(--orange); border-left-width: 3px; border-top-width: 3px; }
 .card h3 { font: 700 23px/1.05 var(--font-din); text-transform: uppercase; letter-spacing: .03em; }
@@ -129,6 +130,15 @@ h1 span { color: var(--orange); }
 .count { display: grid; place-items: center; width: 180px; aspect-ratio: 1; justify-self: center; border-radius: 50%; border: 16px solid var(--orange); font: 700 76px/1 var(--font-din); padding-top: .08em; }
 .mods .text { display: grid; gap: 12px; }
 .mods p { max-width: 62ch; }
+
+/* iPhone Duo */
+.duo-shots { display: grid; gap: 32px; align-items: end; justify-items: center; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .duo-shots { grid-template-columns: minmax(0, .36fr) minmax(0, 1fr); gap: 40px; } }
+.duo-shots figure { display: grid; gap: 14px; justify-items: center; }
+.duo-shots img { filter: drop-shadow(0 30px 36px rgba(0, 0, 0, .65)); }
+.duo-shots .closed img { width: min(100%, 250px); }
+.duo-shots .open img { width: min(100%, 680px); }
+.duo-shots figcaption { max-width: 40ch; font-size: 14px; color: var(--muted); text-align: center; }
 
 /* Fan project, privacy and footer */
 .fan, .privacy { display: grid; gap: 10px; padding: 28px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
@@ -163,7 +173,7 @@ h1 span { color: var(--orange); }
       </div>
       <h1><span>DPS</span> Calculator</h1>
       <p class="tagline" data-i18n="tagline">Know what your build really does.</p>
-      <p class="promo" data-i18n="promo">A damage calculator for Tom Clancy's The Division 2. Enter the values from the in-game Weapon Stats page, switch on your talents, gear sets and exotics, and see your sustained and burst DPS against armor and health, in and out of cover.</p>
+      <p class="promo" data-i18n="promo">A damage calculator for Tom Clancy's The Division 2. Scan or enter the values from the in-game Weapon Stats page, switch on your talents, gear sets and exotics, and see your sustained and burst DPS against armor and health, in and out of cover.</p>
       <div class="cta">
         <a class="store" href="https://apps.apple.com/app/id1456609348"><img src="../badges/app-store.svg" width="144" height="48" data-i18n-alt="badge.alt" alt="Download on the App Store"></a>
         <span class="meta" data-i18n="meta">Free. No ads, no account.<br>Requires iOS 18 or later.</span>
@@ -216,13 +226,64 @@ h1 span { color: var(--orange); }
     </div>
   </section>
 
+  <section class="section" aria-labelledby="tools-h">
+    <div class="section-head">
+      <span class="label" data-i18n="tools.label">Built for players</span>
+      <h2 id="tools-h" data-i18n="tools.h2">From the game to the number, fast</h2>
+    </div>
+    <div class="cards three">
+      <article class="card">
+        <h3 data-i18n="scan.h3">Scan your stats</h3>
+        <p data-i18n="scan.p">Point the camera at the Weapon Stats page or pick a screenshot. You check every value before it is applied.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="guns.h3">292 guns</h3>
+        <p data-i18n="guns.p">Pick your gun to fill in rate of fire, magazine size and reload time.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="builds.h3">Four build slots</h3>
+        <p data-i18n="builds.p">Compare your builds side by side, share one as a link, or import a link from djtickle's calculator.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="time.h3">DPS over time</h3>
+        <p data-i18n="time.p">Watch stacking talents build up and every reload dip, over 15, 30 or 60 seconds.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="events.h3">Accuracy and events</h3>
+        <p data-i18n="events.p">Accuracy, damage per full magazine, and the Redline, Deadeye and Vanguard overdrive events.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="lang.h3">English and German</h3>
+        <p data-i18n="lang.p">Type numbers exactly as the game shows them, with a decimal point or comma. Your builds are saved on your iPhone.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="mods" aria-labelledby="mods-h">
-    <span class="count" aria-hidden="true">69</span>
+    <span class="count" aria-hidden="true">70</span>
     <div class="text">
       <span class="label" data-i18n="mods.label">Your build</span>
-      <h2 id="mods-h" data-i18n="mods.h2">69 talents, gear sets and exotics</h2>
-      <p data-i18n="mods.p1">Copy the values from the in-game Weapon Stats page, then switch on the modifiers of your build. The data is as of Year 8 Season 3 “Red Horizon”.</p>
+      <h2 id="mods-h" data-i18n="mods.h2">70 talents, gear sets and exotics</h2>
+      <p data-i18n="mods.p1">Copy or scan the values from the in-game Weapon Stats page, then switch on the modifiers of your build. Like in the game, each gear slot holds one talent. The data is as of Year 8 Season 3 “Red Horizon”.</p>
       <p data-i18n="mods.p2">The calculation follows the community damage model: weapon damage bonuses add up, total weapon damage and amplified damage are separate multipliers, and crit and headshot damage add together.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="duo-h">
+    <div class="section-head">
+      <span class="label" data-i18n="duo.label">iPhone Duo</span>
+      <h2 id="duo-h" data-i18n="duo.h2">Made for iPhone Duo</h2>
+      <p data-i18n="duo.p">Unfold it and your results sit beside your inputs, split at the fold, so you see every change as you type. Folding it moves nothing. Closed, the buttons and tabs move into the side bar.</p>
+    </div>
+    <div class="duo-shots">
+      <figure class="closed">
+        <img src="img/duo-closed.webp" width="640" height="1466" loading="lazy" decoding="async" data-i18n-alt="duo.closed.alt" alt="iPhone Duo folded into a tent: the outer display shows the calculator with 67,240 sustained DPS, the buttons and tabs in the side bar.">
+        <figcaption data-i18n="duo.closed.cap">Closed: the calculator on the outer display.</figcaption>
+      </figure>
+      <figure class="open">
+        <img src="img/duo-open.webp" width="1400" height="1118" loading="lazy" decoding="async" data-i18n-alt="duo.open.alt" alt="iPhone Duo unfolded: the DPS over time chart on the left half, the weapon inputs on the right half.">
+        <figcaption data-i18n="duo.open.cap">Open: DPS over time beside the weapon inputs.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -259,7 +320,7 @@ h1 span { color: var(--orange); }
   <section class="privacy" aria-labelledby="privacy-h">
     <span class="label" data-i18n="privacy.label">Privacy</span>
     <h2 id="privacy-h" data-i18n="privacy.h2">No account, no ads, no analytics, no tracking</h2>
-    <p data-i18n="privacy.p">DPS Calculator collects no data. Your inputs and settings stay on your iPhone. The Map tab shows division2map.com, a third-party website with its own privacy policy. <a href="PRIVACY" hreflang="en">Read the privacy policy</a>.</p>
+    <p data-i18n="privacy.p">DPS Calculator collects no data. Your inputs, builds and settings stay on your iPhone, and the stats scan reads the camera or a screenshot on your iPhone without storing or sending the image. The Map tab shows division2map.com, a third-party website with its own privacy policy. <a href="PRIVACY" hreflang="en">Read the privacy policy</a>.</p>
   </section>
 
   <footer class="foot">
@@ -276,7 +337,7 @@ h1 span { color: var(--orange); }
   "nav.all": "Alle Apps",
   "lang.label": "Sprache",
   "tagline": "Wisse, was dein Build wirklich kann.",
-  "promo": "Ein Schadensrechner für Tom Clancy's The Division 2. Gib die Werte von der Seite mit den Waffenwerten im Spiel ein, schalte deine Talente, Ausrüstungssets und Exotics dazu und sieh deine Sustained- und Burst-DPS gegen Rüstung und Gesundheit, in und außerhalb von Deckung.",
+  "promo": "Ein Schadensrechner für Tom Clancy's The Division 2. Scanne oder gib die Werte von der Seite mit den Waffenwerten im Spiel ein, schalte deine Talente, Ausrüstungssets und Exotics dazu und sieh deine Sustained- und Burst-DPS gegen Rüstung und Gesundheit, in und außerhalb von Deckung.",
   "badge.alt": "Laden im App Store",
   "meta": "Kostenlos. Keine Werbung, kein Konto.<br>Erfordert iOS 18 oder neuer.",
   "model.title": "So entsteht ein Treffer",
@@ -304,10 +365,31 @@ h1 span { color: var(--orange); }
   "targets.p": "Jeder Treffer gegen Rüstung und gegen Gesundheit, in Deckung und außerhalb von Deckung.",
   "mixed.h3": "Gemischter Kampf",
   "mixed.p": "Ein Durchschnitt für einen gemischten Kampf, der alles in einer Zahl zusammenführt.",
+  "tools.label": "Für Spieler gebaut",
+  "tools.h2": "Vom Spiel zur Zahl, schnell",
+  "scan.h3": "Werte scannen",
+  "scan.p": "Halte die Kamera auf die Seite mit den Waffenwerten oder wähle einen Screenshot. Du prüfst jeden Wert, bevor er übernommen wird.",
+  "guns.h3": "292 Waffen",
+  "guns.p": "Wähle deine Waffe, und Feuerrate, Magazingröße und Nachladezeit sind ausgefüllt.",
+  "builds.h3": "Vier Build-Plätze",
+  "builds.p": "Vergleiche deine Builds direkt, teile einen als Link oder importiere einen Link aus djtickles Rechner.",
+  "time.h3": "DPS im Zeitverlauf",
+  "time.p": "Sieh, wie sich Stapel-Talente aufbauen und wo jedes Nachladen einbricht – über 15, 30 oder 60 Sekunden.",
+  "events.h3": "Trefferquote und Events",
+  "events.p": "Trefferquote, Schaden pro volles Magazin und die Overdrive-Events Redline, Deadeye und Vanguard.",
+  "lang.h3": "Englisch und Deutsch",
+  "lang.p": "Gib Zahlen genau so ein, wie das Spiel sie zeigt, mit Dezimalpunkt oder Komma. Deine Builds werden auf deinem iPhone gespeichert.",
   "mods.label": "Dein Build",
-  "mods.h2": "69 Talente, Ausrüstungssets und Exotics",
-  "mods.p1": "Übernimm die Werte von der Seite mit den Waffenwerten im Spiel und schalte dann die Modifikatoren deines Builds dazu. Die Daten entsprechen Jahr 8, Saison 3 „Red Horizon“.",
+  "mods.h2": "70 Talente, Ausrüstungssets und Exotics",
+  "mods.p1": "Übernimm oder scanne die Werte von der Seite mit den Waffenwerten im Spiel und schalte dann die Modifikatoren deines Builds dazu. Wie im Spiel trägt jeder Ausrüstungsplatz ein Talent. Die Daten entsprechen Jahr 8, Saison 3 „Red Horizon“.",
   "mods.p2": "Die Berechnung folgt dem Schadensmodell der Community: Waffenschaden-Boni werden addiert, Gesamtwaffenschaden und verstärkter Schaden sind eigene Multiplikatoren, und Krit- und Kopfschussschaden werden zusammengezählt.",
+  "duo.label": "iPhone Duo",
+  "duo.h2": "Für iPhone Duo gemacht",
+  "duo.p": "Aufgeklappt stehen deine Ergebnisse neben deinen Eingaben, geteilt am Falz, sodass du jede Änderung beim Tippen siehst. Beim Zuklappen verschiebt sich nichts. Zugeklappt wandern die Tasten und Tabs in die seitliche Leiste.",
+  "duo.closed.alt": "iPhone Duo als Zelt aufgestellt: Das äußere Display zeigt den Rechner mit 67.240 Sustained-DPS, die Tasten und Tabs in der seitlichen Leiste.",
+  "duo.closed.cap": "Zugeklappt: der Rechner auf dem äußeren Display.",
+  "duo.open.alt": "iPhone Duo aufgeklappt: links das Diagramm DPS im Zeitverlauf, rechts die Waffeneingaben.",
+  "duo.open.cap": "Aufgeklappt: DPS im Zeitverlauf neben den Waffeneingaben.",
   "more.label": "Mehr",
   "more.h2": "Eine Karte, die Quellen und ein Soundtrack",
   "map.h3": "Karte",
@@ -322,7 +404,7 @@ h1 span { color: var(--orange); }
   "fan.p": "DPS Calculator ist ein Fanprojekt und steht in keiner Verbindung zu Ubisoft, Massive Entertainment oder Red Storm. Alle Marken gehören ihren jeweiligen Inhabern und werden nur zu Informationszwecken verwendet.",
   "privacy.label": "Datenschutz",
   "privacy.h2": "Kein Konto, keine Werbung, keine Analyse, kein Tracking",
-  "privacy.p": "DPS Calculator sammelt keine Daten. Deine Eingaben und Einstellungen bleiben auf deinem iPhone. Der Karten-Tab zeigt division2map.com, eine Website von Dritten mit eigener Datenschutzerklärung. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
+  "privacy.p": "DPS Calculator sammelt keine Daten. Deine Eingaben, Builds und Einstellungen bleiben auf deinem iPhone, und der Werte-Scan liest Kamera oder Screenshot auf deinem iPhone aus, ohne das Bild zu speichern oder zu senden. Der Karten-Tab zeigt division2map.com, eine Website von Dritten mit eigener Datenschutzerklärung. <a href='PRIVACY' hreflang='en'>Datenschutzerklärung lesen (EN)</a>.",
   "foot.support": "Support (EN)",
   "foot.privacy": "Datenschutzerklärung (EN)"
 }
