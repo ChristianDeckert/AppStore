@@ -2,12 +2,16 @@
 
 **Last updated: 17 December 2026**
 
+This policy covers DPS Calculator for iPhone and for Android.
+
 ## The short version
 
-DPS Calculator collects nothing and has no servers of its own. Your inputs, builds and settings
-stay on your device. The stats scan reads the camera or a screenshot on your device and keeps no
-image. The Map tab shows a third-party website, division2map.com, which has its own privacy
-policy. There are no ads, no analytics, no accounts and no tracking.
+We collect nothing and have no servers of our own. Your inputs, builds and settings stay on your
+device. The stats scan reads the camera or a screenshot on your device and keeps no image. On
+Android, the stats scan uses Google's ML Kit, which sends Google technical usage metrics about
+itself — never your pictures or the recognised text (see "Google ML Kit on Android"). The Map tab
+shows a third-party website, division2map.com, which has its own privacy policy. There are no ads,
+no analytics of our own, no accounts and no tracking.
 
 ## Data on your device
 
@@ -15,12 +19,13 @@ DPS Calculator stores your builds — for each of up to four build slots, the va
 from the Weapon Stats page, the gun you picked, the talents, gear sets and exotics you switched on
 and the name you gave the build — and your settings — soundtrack and background video on or off,
 and the last background video shown — only on your device, in the app's own storage
-(UserDefaults).
-The app's privacy manifest declares this use of UserDefaults with Apple's reason CA92.1: data
-that only the app itself reads and writes.
+(UserDefaults on iPhone, SharedPreferences on Android).
+The iPhone app's privacy manifest declares this use of UserDefaults with Apple's reason CA92.1:
+data that only the app itself reads and writes.
 
-If iCloud Backup is on, this data may be included in your own device backup, which only you can
-reach. It is never sent to us. Deleting the app deletes all of it.
+If iCloud Backup (iPhone) or Android's backup to your Google account is on, this data may be
+included in your own device backup, which only you can reach. It is never sent to us. Deleting
+the app deletes all of it.
 
 ## The stats scan
 
@@ -28,13 +33,33 @@ The stats scan reads the values of the Weapon Stats page for you, from the camer
 screenshot.
 
 - **Camera:** the app asks for camera access the first time you choose "Scan with the camera", and
-  uses the camera only while that scanner is open. You can turn the access off at any time in the
-  Settings app.
+  uses the camera only while the scanner is open. On Android, the scanner takes one photo, reads
+  it and deletes it right away. You can turn the access off at any time in the system settings.
 - **Screenshot:** choosing a screenshot uses the system photo picker. The app receives only the
-  picture you pick and needs no access to the rest of your photo library.
-- The text is recognised on your device with Apple's built-in text recognition. No picture is
-  stored, and no picture or recognised text is sent anywhere. Nothing changes until you check the
-  values and apply them.
+  picture you pick and needs no access to the rest of your photo library. On Android, the app's
+  temporary copy of the picture is deleted right after it has been read.
+- The text is recognised on your device: on iPhone with Apple's built-in text recognition, on
+  Android with Google's ML Kit, which is built into the app. No picture is stored, and no picture
+  or recognised text is sent anywhere. Nothing changes until you check the values and apply them.
+
+## Google ML Kit on Android
+
+The Android app contains Google's ML Kit library for the text recognition of the stats scan.
+According to Google, ML Kit processes pictures entirely on the device and sends neither the
+pictures nor the recognised text to Google.
+
+ML Kit does send Google technical metrics about its own use: device information (such as
+manufacturer, model and system version), the app's package name and version, a per-installation
+identifier that Google says is not meant to identify you or your device, performance figures
+such as processing time, the settings it ran with, and error codes. It may also contact Google
+servers for fixes, updated models and compatibility information. Google uses these metrics to
+measure, maintain and improve ML Kit and to detect misuse. They are encrypted in transit, and
+Google states that it does not pass them on to third parties. We don't receive this data, and the
+app offers no setting to turn it off.
+
+Google's privacy policy applies to this data: https://policies.google.com/privacy. Google's
+description of ML Kit's data: https://developers.google.com/ml-kit/terms and
+https://developers.google.com/ml-kit/android-data-disclosure.
 
 ## Build links
 
@@ -46,25 +71,31 @@ link's text on your device. Nothing is downloaded.
 ## The Map tab
 
 The Map tab loads the community map website https://division2map.com inside the app. That website
-is run by a third party, not by us. Like any website you open, it receives your device's IP
-address, and it may use cookies. Its own privacy policy applies when you use it. DPS Calculator
-does not send it your inputs, your settings or any identifier.
+is run by a third party, not by us, and links on it can lead to other websites. Like any website
+you open, it receives your device's IP address, and it may use cookies and show its own consent
+choices. Its own privacy policy applies when you use it. DPS Calculator does not send it your
+inputs, your settings or any identifier.
 
 ## Links
 
-Other links in the app, such as the sources on the info screen, open in Safari. DPS Calculator
-itself does not connect to them.
+Other links in the app, such as the sources on the info screen, open in Safari on iPhone and in
+your default browser on Android. DPS Calculator itself does not connect to them.
 
 ## Data collection
 
-None. DPS Calculator has no account, no sign-in, no analytics, no crash reporting of its own, no
-advertising and no tracking, and it does not share data with data brokers. The app does not
-collect or send any data. Its App Store privacy declaration is "Data Not Collected".
+We collect nothing. DPS Calculator has no account, no sign-in, no analytics, no crash reporting of
+its own, no advertising and no tracking, and it does not share data with data brokers.
+
+- **iPhone:** the app does not send any data. Its App Store privacy declaration is "Data Not
+  Collected".
+- **Android:** the app sends no data to us. The only data that leaves your device is ML Kit's
+  technical metrics to Google described above, which the Google Play Data safety section lists as
+  collected device or other IDs and app diagnostics.
 
 ## Children
 
-DPS Calculator collects nothing from anyone, of any age. The Map tab shows a third-party website,
-as described above.
+DPS Calculator collects nothing from anyone, of any age; on Android, ML Kit's technical metrics go
+to Google as described above. The Map tab shows a third-party website, as described above.
 
 ## Changes
 

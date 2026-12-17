@@ -44,11 +44,13 @@ questions, and how to reach us.
 Choose the running overdrive event — Redline, Deadeye or Vanguard — in the Modifiers sheet. Its
 bonuses are added on top of your stats, so enter your stats without them.
 
-## iPhone Duo
+## Large screens
 
-On the inner display in landscape, the results sit beside the inputs, split at the fold. Closed,
-or upright on the inner display, the app shows one column, with the buttons in the side bar where
-the system places them.
+- **iPhone Duo:** on the inner display in landscape, the results sit beside the inputs, split at
+  the fold. Closed, or upright on the inner display, the app shows one column, with the buttons in
+  the side bar where the system places them.
+- **Android tablets and foldables:** on a wide window, the results sit beside the inputs; on an
+  unfolded foldable they are split at the fold. Phones show one column.
 
 ## The damage model
 
@@ -66,7 +68,8 @@ makers.
 
 ## Info and sources
 
-The info screen lists the app's sources. Links there open in Safari.
+The info screen lists the app's sources. Links there open in Safari on iPhone and in your default
+browser on Android.
 
 ## Video and soundtrack
 
@@ -81,7 +84,8 @@ soundtrack and the background video on and off; DPS Calculator remembers your ch
   a value that is wrong, please open an issue (see Contact).
 - **The scan doesn't find my values.** Open the Weapon Stats page outside of combat and hold the
   camera steady, or use a sharp screenshot. If the camera is not offered, allow camera access for
-  DPS Calculator in the Settings app.
+  DPS Calculator in the Settings app (iPhone) or under Settings → Apps → DPS Calculator →
+  Permissions (Android); on Android the scan sheet also has an "Open Settings" button for this.
 - **The map does not load.** Check your internet connection. The map is a third-party website,
   so it may also be unavailable for a while.
 - **My inputs are gone after reinstalling.** Your inputs and settings are stored only on your
@@ -95,18 +99,23 @@ only.
 
 ## Source code
 
-The source code is on GitHub: https://github.com/ChristianDeckert/Division2FanApp
+The source code is on GitHub:
+[iPhone app](https://github.com/ChristianDeckert/Division2FanApp) and
+[Android app](https://github.com/ChristianDeckert/Division2FanAppFlutter).
 
 ## Privacy
 
-DPS Calculator has no account, no analytics, no advertising and no tracking, and it collects no
-data. The stats scan reads the camera or a screenshot on your device and keeps no image. The Map
-tab shows the third-party website division2map.com. Full details: [Privacy policy](PRIVACY.md).
+DPS Calculator has no account, no analytics of its own, no advertising and no tracking, and we
+collect no data. The stats scan reads the camera or a screenshot on your device and keeps no
+image. On Android, the text recognition library (Google ML Kit) sends Google technical usage
+metrics, never your pictures or text. The Map tab shows the third-party website division2map.com.
+Full details: [Privacy policy](PRIVACY.md).
 
 ## Requirements
 
-DPS Calculator is free and requires an iPhone with iOS 18 or later. It is available in English
-and German.
+DPS Calculator is free and runs on iPhone with iOS 18 or later, and on Android phones, tablets and
+foldables with Android 8.0 or later. It is available in English and German. Builds and share links
+work on both.
 
 ## Contact
 
