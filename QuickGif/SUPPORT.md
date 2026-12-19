@@ -47,9 +47,12 @@ independent of the macOS hot corners in System Settings, which keep working as b
 - When the balance reaches zero you can buy a pack of **100 Credits** or a one-time
   **Lifetime Unlock** for unlimited conversions. Both are Apple in-app purchases, handled by
   the App Store; Quick Gif has no account of its own.
-- Reinstalled or on a new Mac? Choose **Restore Purchases** from the menu bar or under
-  **Settings… → Purchases** to bring back a Lifetime Unlock. Credit packs are consumed where they
-  were bought and are not restorable, as is standard for consumable purchases.
+- To buy, choose **Credits: …** in the menu bar (or **Settings… → Purchases → Buy Credits…**)
+  and click **Buy for …** next to the option you want.
+- Reinstalled or on a new Mac? Choose **Restore Lifetime Unlock…** from the menu bar, or
+  **Restore Lifetime Unlock** in the Purchases window or under **Settings… → Purchases**, with
+  the Apple Account you bought it with. Credits are used up as you convert, so they can't be
+  restored, as is standard for consumable purchases.
 - Refunds are handled by Apple at https://reportaproblem.apple.com.
 
 ## Supported input
