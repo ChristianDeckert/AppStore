@@ -87,6 +87,7 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
 .space p { color: var(--soft); max-width: 64ch; }
 .space img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px #000; }
 
+#listen { scroll-margin-top: 96px; }
 .head { display: grid; gap: 10px; max-width: 62ch; margin-bottom: 28px; }
 .head p { color: var(--soft); }
 .tracks { list-style: none; padding: 0; border-radius: 16px; overflow: hidden; background: var(--panel); }
@@ -165,10 +166,11 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
   <section id="listen" aria-labelledby="listen-h">
     <div class="head">
       <h2 id="listen-h" data-i18n="listen.h2">How it sounds today</h2>
-      <p data-i18n="listen.p">Three short pieces made only with BroccoLoops. Only their overall volume was evened out afterwards. Every instrument is synthesized, without recordings.</p>
+      <p data-i18n="listen.p">Four short pieces made only with BroccoLoops. Only their overall volume was evened out afterwards. Every instrument is synthesized, without recordings.</p>
     </div>
     <ul class="tracks">
       <li style="--c: var(--beat)"><div><h3 data-i18n="t1.h3">Arena rock</h3><p data-i18n="t1.p">Drums, bass, distorted guitar and piano, 122 BPM</p></div><audio controls preload="none" src="audio/rock.m4a" aria-label="Arena rock" data-i18n-aria="t1.h3"></audio></li>
+      <li style="--c: var(--beat)"><div><h3 data-i18n="t4.h3">Punk rock</h3><p data-i18n="t4.p">Fast power chords, bass and drums, 180 BPM</p></div><audio controls preload="none" src="audio/punk.m4a" aria-label="Punk rock" data-i18n-aria="t4.h3"></audio></li>
       <li style="--c: var(--melody)"><div><h3 data-i18n="t2.h3">Bachata</h3><p data-i18n="t2.p">Two guitars, bass, hand drums and shaker, 126 BPM</p></div><audio controls preload="none" src="audio/bachata.m4a" aria-label="Bachata" data-i18n-aria="t2.h3"></audio></li>
       <li style="--c: var(--song)"><div><h3 data-i18n="t3.h3">Pop ballad</h3><p data-i18n="t3.p">Piano, acoustic guitar, bass and drums, 92 BPM</p></div><audio controls preload="none" src="audio/pop.m4a" aria-label="Pop ballad" data-i18n-aria="t3.h3"></audio></li>
     </ul>
@@ -238,9 +240,11 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
   "song.p": "Leg Beats, Loops und Audio auf Spuren, verschiebe, wiederhole und teile sie. Jeder Kanal hat Equalizer, Verzerrung und Kompressor. Exportiere den Mix oder einzelne Spuren als WAV oder die Noten als MIDI.",
   "song.alt": "Der Bereich Song: Drum-Pattern, Bass, Gitarre und Klavier als farbige Blöcke auf einer Zeitleiste, darunter der Mixer.",
   "listen.h2": "So klingt es heute",
-  "listen.p": "Drei kurze Stücke, nur mit BroccoLoops gemacht. Danach wurde nur die Lautstärke angeglichen. Alle Instrumente sind synthetisch, ohne Aufnahmen.",
+  "listen.p": "Vier kurze Stücke, nur mit BroccoLoops gemacht. Danach wurde nur die Lautstärke angeglichen. Alle Instrumente sind synthetisch, ohne Aufnahmen.",
   "t1.h3": "Stadionrock",
   "t1.p": "Schlagzeug, Bass, verzerrte Gitarre und Klavier, 122 BPM",
+  "t4.h3": "Punkrock",
+  "t4.p": "Schnelle Powerchords, Bass und Schlagzeug, 180 BPM",
   "t2.h3": "Bachata",
   "t2.p": "Zwei Gitarren, Bass, Handtrommeln und Shaker, 126 BPM",
   "t3.h3": "Popballade",
