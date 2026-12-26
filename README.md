@@ -13,3 +13,7 @@ Website: https://christiandeckert.github.io/AppStore/ · Contact: deckert.christ
 | Flashcards (iOS, iPadOS) | [Website](https://christiandeckert.github.io/AppStore/Flashcards/) | [Support](Flashcards/SUPPORT.md) · [Privacy policy](Flashcards/PRIVACY.md) | [App Store](https://apps.apple.com/app/id1380756510) |
 | My Music (iOS, iPadOS) | [Website](https://christiandeckert.github.io/AppStore/MyMusic/) | [Support](MyMusic/SUPPORT.md) · [Privacy policy](MyMusic/PRIVACY.md) | [App Store](https://apps.apple.com/app/id1027516877) |
 | Quick Gif (macOS) | [Website](https://christiandeckert.github.io/AppStore/QuickGif/) | [Support](QuickGif/SUPPORT.md) · [Privacy policy](QuickGif/PRIVACY.md) | Coming soon |
+
+## Work in progress
+
+- **BroccoLoops** (browser): drum beats and piano, guitar and bass loops. [Project page](https://christiandeckert.github.io/AppStore/BroccoLoops/) · [Open it](https://christiandeckert.github.io/SoundGenerator/) · [Source](https://github.com/ChristianDeckert/SoundGenerator)

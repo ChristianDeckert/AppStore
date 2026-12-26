@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps by Christian Deckert</title>
-<meta name="description" content="Analog Clock, Avoid, CRT Retro Cam, DPS Calculator, Flashcards, My Music and Quick Gif: seven apps for iPhone, iPad, Apple TV and Mac by Christian Deckert, plus Logo QR, a QR code generator, and open-source plugins for herdr. No accounts, no ads, no analytics.">
+<meta name="description" content="Analog Clock, Avoid, CRT Retro Cam, DPS Calculator, Flashcards, My Music and Quick Gif: seven apps for iPhone, iPad, Apple TV and Mac by Christian Deckert, plus BroccoLoops, a beat and loop maker in the works, Logo QR, a QR code generator, and open-source plugins for herdr. No accounts, no ads, no analytics.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F12" media="(prefers-color-scheme: dark)">
@@ -59,7 +59,7 @@ img { display: block; }
 
 html { scroll-behavior: smooth; }
 .page { max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter-r) 48px var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; }
-[id="apps"], [id="more"] { scroll-margin-top: 24px; }
+[id="apps"], [id="more"], [id="works"] { scroll-margin-top: 24px; }
 
 /* Each zone opens with its name, a count and a rule running to the edge. */
 .zone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -75,6 +75,7 @@ html { scroll-behavior: smooth; }
 .jump a svg { width: 14px; height: 14px; opacity: .7; }
 .jump a { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .jump .to-apps b { background: var(--ink); color: var(--bg); }
+.jump .to-works b { background: #B6E36A; color: #172009; }
 .jump .to-more b { background: var(--line); color: var(--ink); }
 
 /* Top row: name and the language switch */
@@ -123,6 +124,23 @@ h1 .then { display: block; margin-top: .12em; font-size: .6em; letter-spacing: -
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-12px) rotate(2deg); }
 }
+
+/* The project in the works, in BroccoLoops' own dark panel in both themes */
+.wip-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; padding: clamp(22px, 3.4vw, 40px); border-radius: 28px; background: #1F2326; color: #ECEFF0; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+@media (min-width: 860px) { .wip-card { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 40px; } }
+.wip-card .text { display: grid; gap: 14px; justify-items: start; }
+.wip-card .badge { padding: 8px 12px; border-radius: 8px; background: #F7B267; color: #2B1700; font: 700 13px/1 var(--font); }
+.wip-card h3 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: clamp(28px, 3.8vw, 40px); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; }
+.wip-card h3 img { width: 48px; height: 48px; }
+.wip-card p { color: #C5CDD1; max-width: 48ch; }
+.wip-card .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.wip-card .btn { min-height: 44px; padding: 0 16px; font-size: 15px; background: #353C40; color: #ECEFF0; }
+.wip-card .btn:hover { background: #434B50; }
+.wip-card .btn.main { background: #B6E36A; color: #172009; }
+.wip-card .btn.main:hover { background: #C7EE84; }
+.wip-card a:focus-visible { outline-color: #B6E36A; }
+.wip-card .shot { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #394045; }
+.wip-card .shot img { width: 100%; height: auto; }
 
 /* Tiles */
 .apps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); list-style: none; padding: 0; }
@@ -262,6 +280,7 @@ a.status:hover { filter: brightness(1.08); }
       <h1 data-i18n="h1">Welcome! <span class="then">Have a look around.</span></h1>
       <p class="lead" data-i18n="lead">Small apps, each with a look of its own, plus a few handy extras further down.</p>
       <nav class="jump" aria-label="On this page" data-i18n-aria="jump.label">
+        <a class="to-works" href="#works"><b>1</b><span data-i18n="jump.works">In the works</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <a class="to-apps" href="#apps"><b>7</b><span data-i18n="jump.apps">Apps</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <a class="to-more" href="#more"><b>3</b><span data-i18n="jump.more">More from me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </nav>
@@ -276,6 +295,22 @@ a.status:hover { filter: brightness(1.08); }
       <a class="slot" href="DPSCalculator/" tabindex="-1"><span class="float"><img src="DPSCalculator/img/icon-192.webp" width="96" height="96" alt=""></span></a>
     </div>
   </header>
+
+  <section class="zone" id="works" aria-labelledby="works-h">
+    <h2 class="zone-title" id="works-h" data-i18n="works.h2">In the works</h2>
+    <div class="wip-card">
+      <div class="text">
+        <span class="badge" data-i18n="works.badge">Not finished yet</span>
+        <h3><img src="BroccoLoops/img/icon.svg" width="48" height="48" alt="">BroccoLoops</h3>
+        <p data-i18n="works.p">Eat your beats: drums, piano, guitar and bass loops made in your browser, ready for FL Studio. It is unfinished, but you can already play with it.</p>
+        <div class="links">
+          <a class="btn main" href="BroccoLoops/" data-i18n="works.more">See the project</a>
+          <a class="btn" id="try-loops" href="https://christiandeckert.github.io/SoundGenerator/" data-i18n="works.try">Try it now</a>
+        </div>
+      </div>
+      <a class="shot" href="BroccoLoops/" tabindex="-1"><img src="BroccoLoops/img/melody-en.webp" data-i18n-src="BroccoLoops/img/melody-de.webp" width="1920" height="1200" decoding="async" data-i18n-alt="works.alt" alt="BroccoLoops: the notes of a pop piano loop in a piano roll, with the other loops in a list on the left."></a>
+    </div>
+  </section>
 
   <section class="zone" id="apps" aria-labelledby="apps-h">
     <div class="zone-head">
@@ -442,11 +477,18 @@ a.status:hover { filter: brightness(1.08); }
 <script type="application/json" id="strings-de">
 {
   "title": "Apps von Christian Deckert",
-  "description": "Analog Clock, Avoid, CRT Retro Cam, DPS Calculator, Flashcards, My Music und Quick Gif: sieben Apps für iPhone, iPad, Apple TV und Mac von Christian Deckert, dazu Logo QR, ein QR-Code-Generator, und Open-Source-Plugins für herdr. Kein Konto, keine Werbung, keine Analyse.",
+  "description": "Analog Clock, Avoid, CRT Retro Cam, DPS Calculator, Flashcards, My Music und Quick Gif: sieben Apps für iPhone, iPad, Apple TV und Mac von Christian Deckert, dazu BroccoLoops, ein Beat- und Loop-Baukasten in Arbeit, Logo QR, ein QR-Code-Generator, und Open-Source-Plugins für herdr. Kein Konto, keine Werbung, keine Analyse.",
   "lang.label": "Sprache",
   "h1": "Willkommen! <span class='then'>Schau dich gern um.</span>",
   "lead": "Kleine Apps, jede mit eigenem Look, und weiter unten ein paar praktische Extras.",
   "jump.label": "Auf dieser Seite",
+  "jump.works": "In Arbeit",
+  "works.h2": "In Arbeit",
+  "works.badge": "Noch nicht fertig",
+  "works.p": "Iss deine Beats: Drums, Klavier, Gitarre und Bass als Loops, im Browser gebaut und bereit für FL Studio. Es ist noch nicht fertig, aber ausprobieren kannst du es schon.",
+  "works.more": "Zum Projekt",
+  "works.try": "Gleich ausprobieren",
+  "works.alt": "BroccoLoops: die Noten eines Pop-Klaviers im Raster, links die Liste der anderen Loops.",
   "jump.apps": "Apps",
   "jump.more": "Mehr von mir",
   "apps.count": "7 Apps",
@@ -493,6 +535,10 @@ a.status:hover { filter: brightness(1.08); }
 }
 </script>
 <script src="i18n.js"></script>
+<script>
+// BroccoLoops would otherwise follow the browser's language, not the one chosen here.
+document.getElementById('try-loops').href += `?lang=${I18N.lang}`;
+</script>
 <script>
 (() => {
   'use strict';

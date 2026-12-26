@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BroccoLoops</title>
+<meta name="description" content="BroccoLoops makes drum beats and piano, guitar and bass loops in your browser. A work in progress by Christian Deckert: free for noncommercial use, no account, nothing to install.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#16191B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BroccoLoops">
+<meta property="og:description" content="Eat your beats. Drums, piano, guitar and bass loops in your browser. Work in progress.">
+<meta property="og:url" content="https://christiandeckert.github.io/AppStore/BroccoLoops/">
+<meta property="og:image" content="https://christiandeckert.github.io/AppStore/BroccoLoops/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<style>
+/* The colors are the app's own: green for Beat, orange for Melody, blue for Song. The app is dark only, so this page is too. */
+:root {
+  color-scheme: dark;
+  --page: #16191B; --panel: #262B2E; --raised: #353C40; --well: #101315; --line: #394045;
+  --ink: #ECEFF0; --soft: #C5CDD1; --dim: #9AA5AA;
+  --beat: #B6E36A; --melody: #F7B267; --song: #7CC7F2; --on: #172009;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.55 var(--font); }
+h1, h2, h3, p, figure, ul { margin: 0; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -.025em; }
+h2 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.1; font-weight: 750; }
+h3 { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+a { color: var(--beat); }
+a:focus-visible, audio:focus-visible { outline: 3px solid var(--beat); outline-offset: 3px; border-radius: 10px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.site-head { position: sticky; top: 0; z-index: 10; padding: env(safe-area-inset-top, 0px) var(--gutter-r) 0 var(--gutter); background: #1F2326; border-bottom: 1px solid #000; }
+.site-head .bar { max-width: 1160px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: 16px; }
+.home { display: inline-flex; align-items: center; gap: 6px; margin-left: -6px; padding: 8px 10px 8px 4px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none; }
+.home:hover { color: var(--ink); }
+.home svg { width: 16px; height: 16px; }
+.here { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; }
+.here img { width: 28px; height: 28px; }
+.lang-switch { margin-left: auto; display: inline-flex; padding: 3px; border-radius: 10px; background: var(--well); }
+.lang-switch a { padding: 7px 11px; border-radius: 7px; font: 700 12px/1 var(--font); letter-spacing: .06em; color: var(--soft); text-decoration: none; }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a[aria-current] { background: var(--beat); color: var(--on); }
+@media (max-width: 440px) { .here span { display: none; } }
+
+.page { max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter-r) 48px var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(72px, 10vw, 120px); }
+
+/* Hero: a step grid whose steps spell out a broccoli, with a playhead running over it */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 48px; }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-top: 80px; } }
+.intro { display: grid; gap: 20px; justify-items: start; }
+.wip { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 8px; background: var(--melody); color: #2B1700; font-size: 14px; line-height: 1; font-weight: 700; }
+.wip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+.slogan { font-size: clamp(22px, 2.8vw, 30px); line-height: 1.2; font-weight: 700; color: var(--beat); }
+.lead { font-size: clamp(17px, 1.9vw, 20px); color: var(--soft); max-width: 46ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 650; text-decoration: none; background: var(--raised); color: var(--ink); }
+.btn:hover { background: #434B50; }
+.btn.main { background: var(--beat); color: var(--on); }
+.btn.main:hover { background: #C7EE84; }
+.note { font-size: 14px; color: var(--dim); }
+.steps { position: relative; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: clamp(3px, .5vw, 5px); padding: clamp(12px, 1.8vw, 20px); border-radius: 18px; background: var(--panel); }
+.steps i { aspect-ratio: 1; border-radius: 22%; background: #3D4549; }
+.steps i.odd { background: #4B3E3C; }
+.steps i.leaf { background: var(--beat); opacity: var(--v); }
+.steps i.stem { background: #E3EBC4; opacity: var(--v); }
+@media (prefers-reduced-motion: no-preference) {
+  .steps i { animation: hit 4s linear infinite; animation-delay: calc(var(--col) * .25s - 4s); }
+  @keyframes hit { 0% { filter: brightness(1.7); transform: scale(1.1); } 9%, 100% { filter: none; transform: none; } }
+}
+
+/* Three workspaces, each in its color */
+.spaces { display: grid; gap: clamp(64px, 9vw, 104px); }
+.space { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.space .text { display: grid; gap: 10px; }
+@media (min-width: 760px) { .space .text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px; align-items: start; } }
+.space h2 { color: var(--c); }
+.space p { color: var(--soft); max-width: 64ch; }
+.space img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px #000; }
+
+.head { display: grid; gap: 10px; max-width: 62ch; margin-bottom: 28px; }
+.head p { color: var(--soft); }
+.tracks { list-style: none; padding: 0; border-radius: 16px; overflow: hidden; background: var(--panel); }
+.tracks li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: center; padding: 18px 20px; border-left: 5px solid var(--c); }
+.tracks li + li { border-top: 1px solid var(--page); }
+@media (min-width: 760px) { .tracks li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; } }
+.tracks p { font-size: 15px; color: var(--dim); }
+.tracks audio { width: 100%; height: 44px; }
+
+.state { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 56px; }
+@media (min-width: 760px) { .state { grid-template-columns: 1fr 1fr; } }
+.state h3 { padding-bottom: 12px; border-bottom: 2px solid var(--c); }
+.state ul { list-style: none; padding: 0; }
+.state li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--soft); }
+
+.last { display: grid; gap: 18px; justify-items: start; padding: clamp(28px, 5vw, 56px); border-radius: 20px; background: var(--beat); color: var(--on); }
+.last p { max-width: 56ch; }
+.last a:not(.btn) { color: inherit; font-weight: 650; }
+.last .btn { background: var(--on); color: #F3FBE3; }
+.last a:focus-visible { outline-color: var(--on); }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
+.foot a { color: var(--soft); }
+.foot .legal { margin-left: auto; }
+@media (max-width: 760px) { .foot .legal { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="bar">
+    <a class="home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="nav.all">All apps</span></a>
+    <div class="here"><img src="img/icon.svg" width="28" height="28" alt=""><span>BroccoLoops</span></div>
+    <nav class="lang-switch" aria-label="Language" data-i18n-aria="lang.label"><a href="?lang=de" hreflang="de" lang="de" title="Deutsch">DE</a><a href="?lang=en" hreflang="en" lang="en" title="English">EN</a></nav>
+  </div>
+</header>
+<main class="page">
+
+  <header class="hero">
+    <div class="intro">
+      <span class="wip" data-i18n="wip">Work in progress</span>
+      <h1>BroccoLoops</h1>
+      <p class="slogan" data-i18n="slogan">Eat your beats.</p>
+      <p class="lead" data-i18n="lead">Make drum beats and piano, guitar and bass loops in your browser, arrange them into a song, and take them to FL Studio or any other music program.</p>
+      <div class="cta">
+        <a class="btn main app-link" href="https://christiandeckert.github.io/SoundGenerator/" data-i18n="open">Open BroccoLoops</a>
+        <a class="btn" href="#listen" data-i18n="hear">Hear it first</a>
+      </div>
+      <p class="note" data-i18n="note">Free for noncommercial use. No account, nothing to install, nothing uploaded. Works best on a computer.</p>
+    </div>
+    <div class="steps" id="steps" aria-hidden="true"></div>
+  </header>
+
+  <section class="spaces" aria-label="What you can do" data-i18n-aria="spaces.label">
+    <article class="space" style="--c: var(--beat)">
+      <div class="text">
+        <h2 data-i18n="beat.h2">Click a beat together</h2>
+        <p data-i18n="beat.p">A step grid like the one in FL Studio, with 19 drums that are calculated on your computer in the sound of the 70s, 80s, 90s or a garage. 57 starter beats get you going, and 255 drum machine samples or your own WAV and MP3 files fit in too.</p>
+      </div>
+      <img src="img/beat-en.webp" data-i18n-src="img/beat-de.webp" width="1920" height="1200" decoding="async" data-i18n-alt="beat.alt" alt="The Beat workspace: rows for kick, snare, hi-hats and toms with lit steps, and the sound and effects of the selected drum below.">
+    </article>
+    <article class="space" style="--c: var(--melody)">
+      <div class="text">
+        <h2 data-i18n="melody.h2">Add piano, guitar and bass</h2>
+        <p data-i18n="melody.p">Pick one of 35 loops, from pop piano to punk guitar and bachata bass. Each new loop takes over the key and chords, so everything fits together. Ask for another idea, change single notes, or start with an empty loop.</p>
+      </div>
+      <img src="img/melody-en.webp" data-i18n-src="img/melody-de.webp" width="1920" height="1200" loading="lazy" decoding="async" data-i18n-alt="melody.alt" alt="The Melody workspace: the notes of a pop piano loop in a piano roll, with a chord above every bar and the other loops in a list on the left.">
+    </article>
+    <article class="space" style="--c: var(--song)">
+      <div class="text">
+        <h2 data-i18n="song.h2">Turn it into a song</h2>
+        <p data-i18n="song.p">Place beats, loops and audio on tracks, then move, repeat and split them. Every channel has its own equalizer, drive and compressor. Export the mix or separate tracks as WAV, or the notes as MIDI.</p>
+      </div>
+      <img src="img/song-en.webp" data-i18n-src="img/song-de.webp" width="1920" height="1200" loading="lazy" decoding="async" data-i18n-alt="song.alt" alt="The Song workspace: a drum pattern, bass, guitar and piano as colored blocks on a timeline, with the mixer below.">
+    </article>
+  </section>
+
+  <section id="listen" aria-labelledby="listen-h">
+    <div class="head">
+      <h2 id="listen-h" data-i18n="listen.h2">How it sounds today</h2>
+      <p data-i18n="listen.p">Three short pieces made only with BroccoLoops. Only their overall volume was evened out afterwards. Every instrument is synthesized, without recordings.</p>
+    </div>
+    <ul class="tracks">
+      <li style="--c: var(--beat)"><div><h3 data-i18n="t1.h3">Arena rock</h3><p data-i18n="t1.p">Drums, bass, distorted guitar and piano, 122 BPM</p></div><audio controls preload="none" src="audio/rock.m4a" aria-label="Arena rock" data-i18n-aria="t1.h3"></audio></li>
+      <li style="--c: var(--melody)"><div><h3 data-i18n="t2.h3">Bachata</h3><p data-i18n="t2.p">Two guitars, bass, hand drums and shaker, 126 BPM</p></div><audio controls preload="none" src="audio/bachata.m4a" aria-label="Bachata" data-i18n-aria="t2.h3"></audio></li>
+      <li style="--c: var(--song)"><div><h3 data-i18n="t3.h3">Pop ballad</h3><p data-i18n="t3.p">Piano, acoustic guitar, bass and drums, 92 BPM</p></div><audio controls preload="none" src="audio/pop.m4a" aria-label="Pop ballad" data-i18n-aria="t3.h3"></audio></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="state-h">
+    <div class="head">
+      <h2 id="state-h" data-i18n="state.h2">Where it stands</h2>
+      <p data-i18n="state.p">BroccoLoops is a fun project that changes often. You can already make and export whole songs, but expect rough edges.</p>
+    </div>
+    <div class="state">
+      <div style="--c: var(--beat)">
+        <h3 data-i18n="works.h3">Works today</h3>
+        <ul>
+          <li data-i18n="works.1">Beats, melody loops, songs and mixer</li>
+          <li data-i18n="works.2">Export as WAV, separate tracks, drum kit and MIDI</li>
+          <li data-i18n="works.3">Your work stays in the browser and can be saved as a file</li>
+          <li data-i18n="works.4">English and German</li>
+        </ul>
+      </div>
+      <div style="--c: var(--melody)">
+        <h3 data-i18n="open.h3">Still open</h3>
+        <ul>
+          <li data-i18n="open.1">Tested in Chrome only: Safari, Firefox and phones come next</li>
+          <li data-i18n="open.2">Making the instruments sound more real, above all the guitars</li>
+          <li data-i18n="open.3">Checking the exported files in FL Studio</li>
+          <li data-i18n="open.4">Terms for commercial use of the sounds</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="last-h">
+    <h2 id="last-h" data-i18n="last.h2">Try it and tell me what's missing</h2>
+    <p data-i18n="last.p">Found a bug, or does an instrument sound wrong? Open an issue on <a href="https://github.com/ChristianDeckert/SoundGenerator/issues">GitHub</a> or write to <a href="mailto:deckert.christian@icloud.com">deckert.christian@icloud.com</a>.</p>
+    <a class="btn app-link" href="https://christiandeckert.github.io/SoundGenerator/" data-i18n="open">Open BroccoLoops</a>
+  </section>
+
+  <footer class="foot">
+    <a href="../" data-i18n="nav.all">All apps</a>
+    <a href="https://github.com/ChristianDeckert/SoundGenerator" data-i18n="foot.source">Source code on GitHub</a>
+    <a href="https://github.com/ChristianDeckert/SoundGenerator/blob/main/LICENSE.md" data-i18n="foot.license">License</a>
+    <span class="legal">© 2026 Christian Deckert</span>
+    <span data-i18n="foot.names">FL Studio is a trademark of Image-Line. BroccoLoops is not affiliated with it.</span>
+  </footer>
+</main>
+<script type="application/json" id="strings-de">
+{
+  "title": "BroccoLoops",
+  "description": "Mit BroccoLoops baust du Beats und Loops für Klavier, Gitarre und Bass im Browser. Ein Projekt in Arbeit von Christian Deckert: kostenlos für nichtkommerzielle Nutzung, ohne Konto und ohne Installation.",
+  "nav.all": "Alle Apps",
+  "lang.label": "Sprache",
+  "wip": "In Arbeit",
+  "slogan": "Iss deine Beats.",
+  "lead": "Bau im Browser Beats und Loops für Klavier, Gitarre und Bass, setz sie zu einem Song zusammen und nimm sie mit in FL Studio oder ein anderes Musikprogramm.",
+  "open": "BroccoLoops öffnen",
+  "hear": "Erst mal reinhören",
+  "note": "Kostenlos für nichtkommerzielle Nutzung. Kein Konto, keine Installation, nichts wird hochgeladen. Am besten am Computer.",
+  "spaces.label": "Was du damit machen kannst",
+  "beat.h2": "Klick dir einen Beat zusammen",
+  "beat.p": "Ein Raster wie in FL Studio, mit 19 Drums, die dein Computer selbst berechnet: im Klang der 70er, 80er, 90er oder einer Garage. 57 Start-Beats helfen beim Loslegen, und 255 Drumcomputer-Samples oder eigene WAV- und MP3-Dateien passen auch hinein.",
+  "beat.alt": "Der Bereich Beat: Zeilen für Kick, Snare, Hi-Hats und Toms mit leuchtenden Schritten, darunter Klang und Effekte des ausgewählten Instruments.",
+  "melody.h2": "Dazu Klavier, Gitarre und Bass",
+  "melody.p": "Wähle aus 35 Loops, vom Pop-Klavier über Punk-Gitarre bis zum Bachata-Bass. Jeder neue Loop übernimmt Tonart und Akkorde, damit alles zusammenpasst. Lass dir eine neue Idee geben, ändere einzelne Noten oder fang mit einem leeren Loop an.",
+  "melody.alt": "Der Bereich Melodie: die Noten eines Pop-Klaviers im Raster, über jedem Takt ein Akkord und links die Liste der anderen Loops.",
+  "song.h2": "Mach einen Song daraus",
+  "song.p": "Leg Beats, Loops und Audio auf Spuren, verschiebe, wiederhole und teile sie. Jeder Kanal hat Equalizer, Verzerrung und Kompressor. Exportiere den Mix oder einzelne Spuren als WAV oder die Noten als MIDI.",
+  "song.alt": "Der Bereich Song: Drum-Pattern, Bass, Gitarre und Klavier als farbige Blöcke auf einer Zeitleiste, darunter der Mixer.",
+  "listen.h2": "So klingt es heute",
+  "listen.p": "Drei kurze Stücke, nur mit BroccoLoops gemacht. Danach wurde nur die Lautstärke angeglichen. Alle Instrumente sind synthetisch, ohne Aufnahmen.",
+  "t1.h3": "Stadionrock",
+  "t1.p": "Schlagzeug, Bass, verzerrte Gitarre und Klavier, 122 BPM",
+  "t2.h3": "Bachata",
+  "t2.p": "Zwei Gitarren, Bass, Handtrommeln und Shaker, 126 BPM",
+  "t3.h3": "Popballade",
+  "t3.p": "Klavier, Akustikgitarre, Bass und Schlagzeug, 92 BPM",
+  "state.h2": "So weit ist es",
+  "state.p": "BroccoLoops ist ein Spaßprojekt und ändert sich oft. Ganze Songs bauen und exportieren geht schon, aber rechne mit Ecken und Kanten.",
+  "works.h3": "Funktioniert schon",
+  "works.1": "Beats, Melodie-Loops, Songs und Mixer",
+  "works.2": "Export als WAV, einzelne Spuren, Drumkit und MIDI",
+  "works.3": "Deine Arbeit bleibt im Browser und lässt sich als Datei speichern",
+  "works.4": "Deutsch und Englisch",
+  "open.h3": "Noch offen",
+  "open.1": "Bisher nur in Chrome getestet: Safari, Firefox und Handys kommen als Nächstes",
+  "open.2": "Die Instrumente sollen echter klingen, vor allem die Gitarren",
+  "open.3": "Die exportierten Dateien in FL Studio prüfen",
+  "open.4": "Bedingungen für die kommerzielle Nutzung der Sounds",
+  "last.h2": "Probier es aus und sag mir, was fehlt",
+  "last.p": "Fehler gefunden, oder klingt ein Instrument falsch? Eröffne ein Issue auf <a href='https://github.com/ChristianDeckert/SoundGenerator/issues'>GitHub</a> oder schreib an <a href='mailto:deckert.christian@icloud.com'>deckert.christian@icloud.com</a>.",
+  "foot.source": "Quellcode auf GitHub",
+  "foot.license": "Lizenz (EN)",
+  "foot.names": "FL Studio ist eine Marke von Image-Line. BroccoLoops steht in keiner Verbindung dazu."
+}
+</script>
+<script src="../i18n.js"></script>
+<script>
+(() => {
+  'use strict';
+  // The app would otherwise follow the browser's language, not the one chosen here.
+  for (const a of document.querySelectorAll('.app-link')) a.href += `?lang=${I18N.lang}`;
+
+  const BROCCOLI = ['................', '......LLLL......', '....LLLLLLLL....', '..LLLLLLLLLLLL..', '.LLLLLLLLLLLLLL.', '.LLLLLLLLLLLLLL.', '..LLLSLLLLSLLL..', '.....SSLLSS.....', '......SSSS......', '......SSSS......', '......SSSS......', '................'];
+  const steps = document.getElementById('steps');
+  BROCCOLI.forEach((line, row) => [...line].forEach((kind, col) => {
+    const step = document.createElement('i');
+    if (Math.floor(col / 4) % 2) step.classList.add('odd');
+    if (kind !== '.') step.classList.add(kind === 'L' ? 'leaf' : 'stem');
+    step.style.setProperty('--col', col);
+    step.style.setProperty('--v', 0.62 + ((row * 7 + col * 5) % 6) * 0.075);
+    steps.append(step);
+  }));
+})();
+</script>
+</body>
+</html>
