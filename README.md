@@ -16,4 +16,4 @@ Website: https://christiandeckert.github.io/AppStore/ · Contact: deckert.christ
 
 ## Work in progress
 
-- **BroccoLoops** (browser): drum beats and piano, guitar and bass loops. [Project page](https://christiandeckert.github.io/AppStore/BroccoLoops/) · [Open it](https://christiandeckert.github.io/SoundGenerator/) · [Source](https://github.com/ChristianDeckert/SoundGenerator)
+- **BroccoLoops** (browser): drum beats and piano, guitar, bass and synth loops. [Project page](https://christiandeckert.github.io/AppStore/BroccoLoops/) · [Open it](https://christiandeckert.github.io/SoundGenerator/) · [Source](https://github.com/ChristianDeckert/SoundGenerator)

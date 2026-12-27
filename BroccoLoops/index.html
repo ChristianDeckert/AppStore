@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BroccoLoops</title>
-<meta name="description" content="BroccoLoops makes drum beats and piano, guitar and bass loops in your browser. A work in progress by Christian Deckert: free for noncommercial use, no account, nothing to install.">
+<meta name="description" content="BroccoLoops makes drum beats and piano, guitar, bass and synth loops in your browser. A work in progress by Christian Deckert: free for noncommercial use, no account, nothing to install.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16191B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BroccoLoops">
-<meta property="og:description" content="Eat your beats. Drums, piano, guitar and bass loops in your browser. Work in progress.">
+<meta property="og:description" content="Eat your beats. Drums, piano, guitar, bass and synth loops in your browser. Work in progress.">
 <meta property="og:url" content="https://christiandeckert.github.io/AppStore/BroccoLoops/">
 <meta property="og:image" content="https://christiandeckert.github.io/AppStore/BroccoLoops/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -129,7 +129,7 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
       <span class="wip" data-i18n="wip">Work in progress</span>
       <h1>BroccoLoops</h1>
       <p class="slogan" data-i18n="slogan">Eat your beats.</p>
-      <p class="lead" data-i18n="lead">Make drum beats and piano, guitar and bass loops in your browser, arrange them into a song, and take them to FL Studio or any other music program.</p>
+      <p class="lead" data-i18n="lead">Make drum beats and piano, guitar, bass and synth loops in your browser, play along and record, arrange everything into a song, and take them to FL Studio or any other music program.</p>
       <div class="cta">
         <a class="btn main app-link" href="https://christiandeckert.github.io/SoundGenerator/" data-i18n="open">Open BroccoLoops</a>
         <a class="btn" href="#listen" data-i18n="hear">Hear it first</a>
@@ -143,21 +143,21 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
     <article class="space" style="--c: var(--beat)">
       <div class="text">
         <h2 data-i18n="beat.h2">Click a beat together</h2>
-        <p data-i18n="beat.p">A step grid like the one in FL Studio, with 19 drums that are calculated on your computer in the sound of the 70s, 80s, 90s or a garage. 57 starter beats get you going, and 255 drum machine samples or your own WAV and MP3 files fit in too.</p>
+        <p data-i18n="beat.p">A step grid like the one in FL Studio, with 19 drums that are calculated on your computer in the sound of the 70s, 80s, 90s or a garage. 57 starter beats get you going, and 255 drum machine samples or your own WAV and MP3 files fit in too. Press Record and play the drums on your keyboard.</p>
       </div>
       <img src="img/beat-en.webp" data-i18n-src="img/beat-de.webp" width="1920" height="1200" decoding="async" data-i18n-alt="beat.alt" alt="The Beat workspace: rows for kick, snare, hi-hats and toms with lit steps, and the sound and effects of the selected drum below.">
     </article>
     <article class="space" style="--c: var(--melody)">
       <div class="text">
-        <h2 data-i18n="melody.h2">Add piano, guitar and bass</h2>
-        <p data-i18n="melody.p">Pick one of 35 loops, from pop piano to punk guitar and bachata bass. Each new loop takes over the key and chords, so everything fits together. Ask for another idea, change single notes, or start with an empty loop.</p>
+        <h2 data-i18n="melody.h2">Add piano, guitar, bass and synths</h2>
+        <p data-i18n="melody.p">Pick one of 49 loops, from pop piano and punk guitar to trance chords and 808 bass. Each new loop takes over the key and chords, so everything fits together. Ask for another idea, change single notes, or record your own melody.</p>
       </div>
       <img src="img/melody-en.webp" data-i18n-src="img/melody-de.webp" width="1920" height="1200" loading="lazy" decoding="async" data-i18n-alt="melody.alt" alt="The Melody workspace: the notes of a pop piano loop in a piano roll, with a chord above every bar and the other loops in a list on the left.">
     </article>
     <article class="space" style="--c: var(--song)">
       <div class="text">
         <h2 data-i18n="song.h2">Turn it into a song</h2>
-        <p data-i18n="song.p">Place beats, loops and audio on tracks, then move, repeat and split them. Every channel has its own equalizer, drive and compressor. Export the mix or separate tracks as WAV, or the notes as MIDI.</p>
+        <p data-i18n="song.p">Place beats, loops and audio on tracks, or sing along and record your microphone. Every channel has its own equalizer, drive and compressor, plus reverb and delay. Export the mix or separate tracks as WAV, or the notes as MIDI.</p>
       </div>
       <img src="img/song-en.webp" data-i18n-src="img/song-de.webp" width="1920" height="1200" loading="lazy" decoding="async" data-i18n-alt="song.alt" alt="The Song workspace: a drum pattern, bass, guitar and piano as colored blocks on a timeline, with the mixer below.">
     </article>
@@ -166,13 +166,14 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
   <section id="listen" aria-labelledby="listen-h">
     <div class="head">
       <h2 id="listen-h" data-i18n="listen.h2">How it sounds today</h2>
-      <p data-i18n="listen.p">Four short pieces made only with BroccoLoops. Only their overall volume was evened out afterwards. Every instrument is synthesized, without recordings.</p>
+      <p data-i18n="listen.p">Five short pieces made only with BroccoLoops. Only their overall volume was evened out afterwards. Every instrument is synthesized, without recordings.</p>
     </div>
     <ul class="tracks">
       <li style="--c: var(--beat)"><div><h3 data-i18n="t1.h3">Arena rock</h3><p data-i18n="t1.p">Drums, bass, distorted guitar and piano, 122 BPM</p></div><audio controls preload="none" src="audio/rock.m4a" aria-label="Arena rock" data-i18n-aria="t1.h3"></audio></li>
       <li style="--c: var(--beat)"><div><h3 data-i18n="t4.h3">Punk rock</h3><p data-i18n="t4.p">Fast power chords, bass and drums, 180 BPM</p></div><audio controls preload="none" src="audio/punk.m4a" aria-label="Punk rock" data-i18n-aria="t4.h3"></audio></li>
       <li style="--c: var(--melody)"><div><h3 data-i18n="t2.h3">Bachata</h3><p data-i18n="t2.p">Two guitars, bass, hand drums and shaker, 126 BPM</p></div><audio controls preload="none" src="audio/bachata.m4a" aria-label="Bachata" data-i18n-aria="t2.h3"></audio></li>
       <li style="--c: var(--song)"><div><h3 data-i18n="t3.h3">Pop ballad</h3><p data-i18n="t3.p">Piano, acoustic guitar, bass and drums, 92 BPM</p></div><audio controls preload="none" src="audio/pop.m4a" aria-label="Pop ballad" data-i18n-aria="t3.h3"></audio></li>
+      <li style="--c: var(--melody)"><div><h3 data-i18n="t5.h3">Trance</h3><p data-i18n="t5.p">Synth chords, arpeggio, lead and bass with drums, reverb and delay, 128 BPM</p></div><audio controls preload="none" src="audio/trance.m4a" aria-label="Trance" data-i18n-aria="t5.h3"></audio></li>
     </ul>
   </section>
 
@@ -186,6 +187,7 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
         <h3 data-i18n="works.h3">Works today</h3>
         <ul>
           <li data-i18n="works.1">Beats, melody loops, songs and mixer</li>
+          <li data-i18n="works.5">Recording drums, notes and your microphone</li>
           <li data-i18n="works.2">Export as WAV, separate tracks, drum kit and MIDI</li>
           <li data-i18n="works.3">Your work stays in the browser and can be saved as a file</li>
           <li data-i18n="works.4">English and German</li>
@@ -195,6 +197,7 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
         <h3 data-i18n="open.h3">Still open</h3>
         <ul>
           <li data-i18n="open.1">Tested in Chrome only: Safari, Firefox and phones come next</li>
+          <li data-i18n="open.5">Trying the recording with real microphones</li>
           <li data-i18n="open.2">Making the instruments sound more real, above all the guitars</li>
           <li data-i18n="open.3">Checking the exported files in FL Studio</li>
           <li data-i18n="open.4">Terms for commercial use of the sounds</li>
@@ -220,27 +223,27 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
 <script type="application/json" id="strings-de">
 {
   "title": "BroccoLoops",
-  "description": "Mit BroccoLoops baust du Beats und Loops für Klavier, Gitarre und Bass im Browser. Ein Projekt in Arbeit von Christian Deckert: kostenlos für nichtkommerzielle Nutzung, ohne Konto und ohne Installation.",
+  "description": "Mit BroccoLoops baust du Beats und Loops für Klavier, Gitarre, Bass und Synthesizer im Browser. Ein Projekt in Arbeit von Christian Deckert: kostenlos für nichtkommerzielle Nutzung, ohne Konto und ohne Installation.",
   "nav.all": "Alle Apps",
   "lang.label": "Sprache",
   "wip": "In Arbeit",
   "slogan": "Iss deine Beats.",
-  "lead": "Bau im Browser Beats und Loops für Klavier, Gitarre und Bass, setz sie zu einem Song zusammen und nimm sie mit in FL Studio oder ein anderes Musikprogramm.",
+  "lead": "Bau im Browser Beats und Loops für Klavier, Gitarre, Bass und Synthesizer, spiel dazu und nimm es auf, setz alles zu einem Song zusammen und nimm ihn mit in FL Studio oder ein anderes Musikprogramm.",
   "open": "BroccoLoops öffnen",
   "hear": "Erst mal reinhören",
   "note": "Kostenlos für nichtkommerzielle Nutzung. Kein Konto, keine Installation, nichts wird hochgeladen. Am besten am Computer.",
   "spaces.label": "Was du damit machen kannst",
   "beat.h2": "Klick dir einen Beat zusammen",
-  "beat.p": "Ein Raster wie in FL Studio, mit 19 Drums, die dein Computer selbst berechnet: im Klang der 70er, 80er, 90er oder einer Garage. 57 Start-Beats helfen beim Loslegen, und 255 Drumcomputer-Samples oder eigene WAV- und MP3-Dateien passen auch hinein.",
+  "beat.p": "Ein Raster wie in FL Studio, mit 19 Drums, die dein Computer selbst berechnet: im Klang der 70er, 80er, 90er oder einer Garage. 57 Start-Beats helfen beim Loslegen, und 255 Drumcomputer-Samples oder eigene WAV- und MP3-Dateien passen auch hinein. Oder drück auf Aufnahme und spiel die Drums auf der Tastatur.",
   "beat.alt": "Der Bereich Beat: Zeilen für Kick, Snare, Hi-Hats und Toms mit leuchtenden Schritten, darunter Klang und Effekte des ausgewählten Instruments.",
-  "melody.h2": "Dazu Klavier, Gitarre und Bass",
-  "melody.p": "Wähle aus 35 Loops, vom Pop-Klavier über Punk-Gitarre bis zum Bachata-Bass. Jeder neue Loop übernimmt Tonart und Akkorde, damit alles zusammenpasst. Lass dir eine neue Idee geben, ändere einzelne Noten oder fang mit einem leeren Loop an.",
+  "melody.h2": "Dazu Klavier, Gitarre, Bass und Synths",
+  "melody.p": "Wähle aus 49 Loops, von Pop-Klavier und Punk-Gitarre bis zu Trance-Akkorden und 808-Bass. Jeder neue Loop übernimmt Tonart und Akkorde, damit alles zusammenpasst. Lass dir eine neue Idee geben, ändere einzelne Noten oder nimm deine eigene Melodie auf.",
   "melody.alt": "Der Bereich Melodie: die Noten eines Pop-Klaviers im Raster, über jedem Takt ein Akkord und links die Liste der anderen Loops.",
   "song.h2": "Mach einen Song daraus",
-  "song.p": "Leg Beats, Loops und Audio auf Spuren, verschiebe, wiederhole und teile sie. Jeder Kanal hat Equalizer, Verzerrung und Kompressor. Exportiere den Mix oder einzelne Spuren als WAV oder die Noten als MIDI.",
+  "song.p": "Leg Beats, Loops und Audio auf Spuren oder sing dazu und nimm dein Mikrofon auf. Jeder Kanal hat Equalizer, Verzerrung und Kompressor, dazu Hall und Delay. Exportiere den Mix oder einzelne Spuren als WAV oder die Noten als MIDI.",
   "song.alt": "Der Bereich Song: Drum-Pattern, Bass, Gitarre und Klavier als farbige Blöcke auf einer Zeitleiste, darunter der Mixer.",
   "listen.h2": "So klingt es heute",
-  "listen.p": "Vier kurze Stücke, nur mit BroccoLoops gemacht. Danach wurde nur die Lautstärke angeglichen. Alle Instrumente sind synthetisch, ohne Aufnahmen.",
+  "listen.p": "Fünf kurze Stücke, nur mit BroccoLoops gemacht. Danach wurde nur die Lautstärke angeglichen. Alle Instrumente sind synthetisch, ohne Aufnahmen.",
   "t1.h3": "Stadionrock",
   "t1.p": "Schlagzeug, Bass, verzerrte Gitarre und Klavier, 122 BPM",
   "t4.h3": "Punkrock",
@@ -249,15 +252,19 @@ h1 { font-size: clamp(46px, 7.4vw, 84px); line-height: 1; font-weight: 800; lett
   "t2.p": "Zwei Gitarren, Bass, Handtrommeln und Shaker, 126 BPM",
   "t3.h3": "Popballade",
   "t3.p": "Klavier, Akustikgitarre, Bass und Schlagzeug, 92 BPM",
+  "t5.h3": "Trance",
+  "t5.p": "Synth-Akkorde, Arpeggio, Lead und Bass mit Schlagzeug, Hall und Delay, 128 BPM",
   "state.h2": "So weit ist es",
   "state.p": "BroccoLoops ist ein Spaßprojekt und ändert sich oft. Ganze Songs bauen und exportieren geht schon, aber rechne mit Ecken und Kanten.",
   "works.h3": "Funktioniert schon",
   "works.1": "Beats, Melodie-Loops, Songs und Mixer",
+  "works.5": "Drums, Noten und Mikrofon aufnehmen",
   "works.2": "Export als WAV, einzelne Spuren, Drumkit und MIDI",
   "works.3": "Deine Arbeit bleibt im Browser und lässt sich als Datei speichern",
   "works.4": "Deutsch und Englisch",
   "open.h3": "Noch offen",
   "open.1": "Bisher nur in Chrome getestet: Safari, Firefox und Handys kommen als Nächstes",
+  "open.5": "Die Aufnahme mit echten Mikrofonen ausprobieren",
   "open.2": "Die Instrumente sollen echter klingen, vor allem die Gitarren",
   "open.3": "Die exportierten Dateien in FL Studio prüfen",
   "open.4": "Bedingungen für die kommerzielle Nutzung der Sounds",
